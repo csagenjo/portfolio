@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.0",
-    "cs-design-system": "github:csagenjo/cs-design-system#hero-photo-fit",
+    "cs-design-system": "github:csagenjo/cs-design-system",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
