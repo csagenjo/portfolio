@@ -1,17 +1,13 @@
 import { TopNavigation, Hero, Footer, Paragraph, Link } from 'cs-design-system';
 import carolFormal from './assets/carol-formal.png';
-import iconLinkedin from './assets/icon-linkedin.png';
-import iconInstagram from './assets/icon-instagram.png';
-import iconEmail from './assets/icon-email.png';
 
 const CV_URL = 'https://drive.google.com/file/d/1FkaY_ujU9fgliaxndjLAA89L8em06cVP/view?usp=sharing';
 
-// Enlaces sociales con su logo de marca: el sistema no trae iconos de marcas,
-// los pone el portfolio. Cada enlace lleva su nombre accesible.
+// Footer tal como está en el sistema: enlaces de texto (Link), sin iconos.
 const SOCIAL = [
-  { href: 'https://www.linkedin.com/in/csagenjo/', label: 'LinkedIn', icon: iconLinkedin },
-  { href: 'https://www.instagram.com/csagenjo/', label: 'Instagram', icon: iconInstagram },
-  { href: 'mailto:csagenjo@gmail.com', label: 'Email', icon: iconEmail },
+  { href: 'https://www.linkedin.com/in/csagenjo/', label: 'LinkedIn' },
+  { href: 'https://www.instagram.com/csagenjo/', label: 'Instagram' },
+  { href: 'mailto:csagenjo@gmail.com', label: 'Email' },
 ];
 
 export default function App() {
@@ -38,11 +34,9 @@ export default function App() {
       </main>
       <Footer
         links={SOCIAL.map((s) => (
-          <a key={s.label} className="social-link" href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
-            <img src={s.icon} alt={s.label} width="48" height="48" />
-          </a>
+          <Link key={s.label} href={s.href} rightIcon={false}>{s.label}</Link>
         ))}
-        action={{ label: 'Download CV', icon: 'download', href: CV_URL }}
+        action={{ label: 'Download CV', href: CV_URL }}
         note="Carol Sánchez 2026"
       />
     </>

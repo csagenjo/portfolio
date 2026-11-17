@@ -9,11 +9,3 @@ body {
   font-family: 'Nunito Variable', system-ui, sans-serif;
 }
 main { display: block; }
-
-/* Logos de marca en el Footer: área de 48 y foco visible del sistema */
-.social-link { display: inline-flex; border-radius: var(--ds-border-radius-sm); }
-.social-link:focus-visible {
-  outline: var(--ds-border-width-lg) solid var(--ds-borderColor-focus-outer);
-  outline-offset: var(--ds-border-width-lg);
-}
-.social-link img { display: block; }
