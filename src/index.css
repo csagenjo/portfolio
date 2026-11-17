@@ -1,15 +1,11 @@
 /* Solo estilos de página: los componentes traen los suyos y los tokens vienen del sistema. */
+@import '@fontsource-variable/nunito';
+
 *, *::before, *::after { box-sizing: border-box; }
 body {
   margin: 0;
   background: var(--ds-bg-page);
-  font-family: system-ui, sans-serif; /* la tipografía llegará con el tema Portfolio */
+  /* Tipografía del sistema en Figma (fontFamily/default = Nunito). El tema Portfolio la llevará como token. */
+  font-family: 'Nunito Variable', system-ui, sans-serif;
 }
-.page {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: var(--ds-layout-margin);
-  display: flex;
-  flex-direction: column;
-  gap: var(--ds-spacing-md);
-}
+main { display: block; }
