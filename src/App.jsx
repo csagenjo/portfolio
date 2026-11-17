@@ -1,5 +1,5 @@
 import { TopNavigation, Hero, Footer, Paragraph, Link } from 'cs-design-system';
-import carolFormal from './assets/carol-formal.png';
+import carolFormal from './assets/carol-formal.webp';
 
 const CV_URL = 'https://drive.google.com/file/d/1FkaY_ujU9fgliaxndjLAA89L8em06cVP/view?usp=sharing';
 
