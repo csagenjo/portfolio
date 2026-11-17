@@ -34,7 +34,7 @@ export default function App() {
       </main>
       <Footer
         links={SOCIAL.map((s) => (
-          <Link key={s.label} href={s.href} rightIcon={false}>{s.label}</Link>
+          <Link key={s.label} href={s.href} variant="accent" size="md" emphasis="medium" rightIcon={false}>{s.label}</Link>
         ))}
         action={{ label: 'Download CV', href: CV_URL }}
         note="Carol Sánchez 2026"
