@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "cs-design-system": "github:csagenjo/cs-design-system#package-entry",
+    "cs-design-system": "github:csagenjo/cs-design-system",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
