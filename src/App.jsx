@@ -5,6 +5,9 @@ import carolFormal from './assets/carol-formal.webp';
 import logoBbva from './assets/logo-bbva.png';
 import logoIng from './assets/logo-ing.png';
 import logoAlgomi from './assets/logo-algomi.png';
+import additionalProjects from './assets/additional-projects.webp';
+import carolBench from './assets/carol-bench.webp';
+import carolSurf from './assets/carol-surf.webp';
 
 const CV_URL = 'https://drive.google.com/file/d/1FkaY_ujU9fgliaxndjLAA89L8em06cVP/view?usp=sharing';
 
@@ -38,7 +41,7 @@ const CASE_STUDIES = [
     description: 'Selected work across different products, showcasing breadth across complex systems and digital services.',
     href: `${SITE}/additional-projects`,
     linkLabel: 'View all projects',
-    image: null, // pendiente: imagen de Additional projects
+    image: { src: additionalProjects },
   },
 ];
 
@@ -71,8 +74,7 @@ export default function App() {
           <Paragraph size="24">15+ years designing operational workflows and enterprise platforms across fintech, banking, B2B, and SaaS.</Paragraph>
         </Hero>
 
-        {/* pendiente: foto de la sección Portfolio */}
-        <ContentBlock id="portfolio" title="Portfolio" backdrop="secondary">
+        <ContentBlock id="portfolio" title="Portfolio" backdrop="secondary" image={{ src: carolBench }}>
           <Paragraph size="24">These projects focus on simplifying complex systems — from financial operations to internal tools — where multiple roles, workflows, and decisions need to work together seamlessly.</Paragraph>
         </ContentBlock>
 
@@ -81,8 +83,7 @@ export default function App() {
           {CASE_STUDIES.map((c) => <MediaCard key={c.title} {...c} />)}
         </div>
 
-        {/* pendiente: foto de About me (Surfcamp) */}
-        <ContentBlock id="about" title="About me">
+        <ContentBlock id="about" title="About me" image={{ src: carolSurf }}>
           <Paragraph size="24">Senior Product Designer with a strong interest in complex systems and UX for data-heavy environments.</Paragraph>
           <List size="lg" items={[
             'I enjoy working on products where workflows, constraints and multiple teams intersect.',
