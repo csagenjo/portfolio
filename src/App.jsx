@@ -1,7 +1,46 @@
-import { TopNavigation, Hero, Footer, Paragraph, Link } from 'cs-design-system';
+import {
+  TopNavigation, Hero, ContentBlock, MediaCard, Headline, Paragraph, List, Footer, Link,
+} from 'cs-design-system';
 import carolFormal from './assets/carol-formal.webp';
+import logoBbva from './assets/logo-bbva.png';
+import logoIng from './assets/logo-ing.png';
+import logoAlgomi from './assets/logo-algomi.png';
 
 const CV_URL = 'https://drive.google.com/file/d/1FkaY_ujU9fgliaxndjLAA89L8em06cVP/view?usp=sharing';
+
+// Los case studies siguen en la web de Figma Sites hasta que se monten en código.
+const SITE = 'https://csagenjo.figma.site';
+
+const CASE_STUDIES = [
+  {
+    title: 'BBVA Contact Center',
+    subtitle: 'Multi-role support system',
+    description: 'Unified fragmented tools into a single operational workspace, enabling agents and managers to handle customer operations with clarity and control.',
+    href: `${SITE}/bbva-contact-center`,
+    image: { src: logoBbva },
+  },
+  {
+    title: 'PowerOps',
+    subtitle: 'Operational system for complex workflows',
+    description: 'Structured fragmented operations into a unified system, giving teams visibility and control across workflows, roles, and decisions.',
+    href: `${SITE}/powerops`,
+    image: { src: logoIng },
+  },
+  {
+    title: 'Algomi',
+    subtitle: 'Institutional trading data system',
+    description: 'Structured access to complex trading datasets and workflows, enabling institutional traders to act on information with speed and confidence.',
+    href: `${SITE}/algomi`,
+    image: { src: logoAlgomi },
+  },
+  {
+    title: 'Additional projects',
+    description: 'Selected work across different products, showcasing breadth across complex systems and digital services.',
+    href: `${SITE}/additional-projects`,
+    linkLabel: 'View all projects',
+    image: null, // pendiente: imagen de Additional projects
+  },
+];
 
 // Footer tal como está en el sistema: enlaces de texto (Link), sin iconos.
 const SOCIAL = [
@@ -31,7 +70,31 @@ export default function App() {
           <Paragraph size="24">I simplify complex product systems so teams can operate with clarity, control, and confidence.</Paragraph>
           <Paragraph size="24">15+ years designing operational workflows and enterprise platforms across fintech, banking, B2B, and SaaS.</Paragraph>
         </Hero>
+
+        {/* pendiente: foto de la sección Portfolio */}
+        <ContentBlock id="portfolio" title="Portfolio" backdrop="secondary">
+          <Paragraph size="24">These projects focus on simplifying complex systems — from financial operations to internal tools — where multiple roles, workflows, and decisions need to work together seamlessly.</Paragraph>
+        </ContentBlock>
+
+        <div className="case-studies">
+          <Headline level={3}>Case studies</Headline>
+          {CASE_STUDIES.map((c) => <MediaCard key={c.title} {...c} />)}
+        </div>
+
+        {/* pendiente: foto de About me (Surfcamp) */}
+        <ContentBlock id="about" title="About me">
+          <Paragraph size="24">Senior Product Designer with a strong interest in complex systems and UX for data-heavy environments.</Paragraph>
+          <List size="lg" items={[
+            'I enjoy working on products where workflows, constraints and multiple teams intersect.',
+            'I act as the bridge between research, product strategy and interface design.',
+            'Comfortable navigating ambiguity and helping teams turn ideas into structured product decisions.',
+          ]} />
+          <Headline level={3}>Outside of work</Headline>
+          <List size="lg" items={['Wannabe surfer since 2017 - still practicing surf-skate turns since 2021.']} />
+        </ContentBlock>
       </main>
+      {/* Footer no acepta id: el ancla de Contact va en un contenedor */}
+      <div id="contact">
       <Footer
         links={SOCIAL.map((s) => (
           <Link key={s.label} href={s.href} variant="accent" size="md" emphasis="medium" rightIcon={false}>{s.label}</Link>
@@ -39,6 +102,7 @@ export default function App() {
         action={{ label: 'Download CV', href: CV_URL }}
         note="Carol Sánchez 2026"
       />
+      </div>
     </>
   );
 }

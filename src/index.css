@@ -9,3 +9,12 @@ body {
   font-family: 'Nunito Variable', system-ui, sans-serif;
 }
 main { display: block; }
+
+/* Grupo "Case studies": título de grupo (h3) centrado y las MediaCard en columna,
+   con los mismos márgenes que los ContentBlock. */
+.case-studies {
+  display: grid;
+  gap: var(--ds-layout-gutter);
+  padding: var(--ds-spacing-3xl) var(--ds-layout-margin);
+}
+.case-studies > .ds-headline { text-align: center; }
