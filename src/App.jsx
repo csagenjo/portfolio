@@ -6,7 +6,7 @@ import logoBbva from './assets/logo-bbva.png';
 import logoIng from './assets/logo-ing.png';
 import logoAlgomi from './assets/logo-algomi.png';
 import additionalProjects from './assets/additional-projects.webp';
-import carolSurf from './assets/carol-surf.webp';
+import carolSurfskate from './assets/carol-surfskate.webp';
 import postits from './assets/graphic-postits.webp';
 import journeyMap from './assets/graphic-journey-map.webp';
 
@@ -97,7 +97,7 @@ export default function App() {
           ]} />
         </ContentBlock>
 
-        <ContentBlock id="about" title="About me" showBackdrop={false} image={{ src: carolSurf }}>
+        <ContentBlock id="about" title="About me" shape="pill" popOut backdrop="default" image={{ src: carolSurfskate }}>
           <Paragraph size="24">Senior Product Designer with a strong interest in complex systems and UX for data-heavy environments.</Paragraph>
           <Headline level={3}>Outside of work</Headline>
           <List size="lg" items={['Wannabe surfer since 2017 - still practicing surf-skate turns since 2021.']} />
