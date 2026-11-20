@@ -20,6 +20,7 @@ const CASE_STUDIES = [
     subtitle: 'Multi-role support system',
     description: 'Unified fragmented tools into a single operational workspace, enabling agents and managers to handle customer operations with clarity and control.',
     href: `${SITE}/bbva-contact-center`,
+    linkLabel: 'Case study',
     image: { src: logoBbva },
   },
   {
@@ -27,6 +28,7 @@ const CASE_STUDIES = [
     subtitle: 'Operational system for complex workflows',
     description: 'Structured fragmented operations into a unified system, giving teams visibility and control across workflows, roles, and decisions.',
     href: `${SITE}/powerops`,
+    linkLabel: 'Case study',
     image: { src: logoIng },
   },
   {
@@ -34,6 +36,7 @@ const CASE_STUDIES = [
     subtitle: 'Institutional trading data system',
     description: 'Structured access to complex trading datasets and workflows, enabling institutional traders to act on information with speed and confidence.',
     href: `${SITE}/algomi`,
+    linkLabel: 'Case study',
     image: { src: logoAlgomi },
   },
   {
