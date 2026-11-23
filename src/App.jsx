@@ -99,7 +99,7 @@ export default function App() {
 
         <ContentBlock id="about" title="About me" shape="pill" popOut backdrop="tertiary" image={{ src: carolSurfskate }}>
           <Paragraph size="24">Senior Product Designer with a strong interest in complex systems and UX for data-heavy environments.</Paragraph>
-          <Headline level={3}>Outside of work</Headline>
+          <Headline level={3} className="subsection-title">Outside of work</Headline>
           <List size="lg" items={['Wannabe surfer since 2017 - still practicing surf-skate turns since 2021.']} />
         </ContentBlock>
       </main>
