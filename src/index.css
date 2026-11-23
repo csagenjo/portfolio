@@ -10,11 +10,16 @@ body {
 }
 main { display: block; }
 
-/* Grupo "Case studies": título de grupo (h3) centrado y las MediaCard en columna,
-   con los mismos márgenes que los ContentBlock. */
+/* Grupo "Case studies": título de grupo (h3) a la izquierda, como el resto de
+   títulos, y las MediaCard en columna. Mismo ancho máximo, márgenes y aire
+   vertical que los ContentBlock (layout/maxWidth, layout/margin, layout/section). */
 .case-studies {
   display: grid;
   gap: var(--ds-layout-gutter);
-  padding: var(--ds-spacing-3xl) var(--ds-layout-margin);
+  padding: var(--ds-layout-section)
+    max(var(--ds-layout-margin), calc((100% - var(--ds-layout-max-width)) / 2 + var(--ds-layout-margin)));
 }
-.case-studies > .ds-headline { text-align: center; }
+
+/* Subtítulo dentro de un bloque (About me → Outside of work): separado del
+   párrafo de arriba el doble del hueco normal entre textos. */
+.subsection-title { margin-top: var(--ds-spacing-xl); }

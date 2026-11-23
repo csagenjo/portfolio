@@ -1,14 +1,15 @@
 import {
   TopNavigation, Hero, ContentBlock, MediaCard, Headline, Paragraph, List, Footer, Link,
 } from 'cs-design-system';
-import carolFormal from './assets/carol-formal.webp';
+// Retrato con margen transparente a la izquierda: desplaza la figura a la derecha,
+// donde el blob es más ancho, para que se vea más cuerpo (23/11).
+import carolFormal from './assets/carol-formal-hero.webp';
 import logoBbva from './assets/logo-bbva.png';
 import logoIng from './assets/logo-ing.png';
 import logoAlgomi from './assets/logo-algomi.png';
 import additionalProjects from './assets/additional-projects.webp';
 import carolSurfskate from './assets/carol-surfskate.webp';
 import postits from './assets/graphic-postits.webp';
-import journeyMap from './assets/graphic-journey-map.webp';
 
 const CV_URL = 'https://drive.google.com/file/d/1FkaY_ujU9fgliaxndjLAA89L8em06cVP/view?usp=sharing';
 
@@ -72,6 +73,7 @@ export default function App() {
         <Hero
           eyebrow="Senior Product Designer"
           title="Hi, I’m Carol Sánchez"
+          backdrop="primary"
           image={{ src: carolFormal, alt: 'Portrait of Carol Sánchez' }}
         >
           <Paragraph size="24">I simplify complex product systems so teams can operate with clarity, control, and confidence.</Paragraph>
@@ -80,7 +82,7 @@ export default function App() {
 
         {/* Las formas de marca solo en el Hero: el resto de bloques van sin backdrop,
             con piezas gráficas y alternando lado. */}
-        <ContentBlock id="portfolio" title="Portfolio" showBackdrop={false} image={{ src: postits }}>
+        <ContentBlock id="portfolio" title="Portfolio" mediaPosition="left" showBackdrop={false} image={{ src: postits }}>
           <Paragraph size="24">These projects focus on simplifying complex systems — from financial operations to internal tools — where multiple roles, workflows, and decisions need to work together seamlessly.</Paragraph>
         </ContentBlock>
 
@@ -89,17 +91,14 @@ export default function App() {
           {CASE_STUDIES.map((c) => <MediaCard key={c.title} {...c} />)}
         </div>
 
-        <ContentBlock id="how-i-work" title="How I work" mediaPosition="left" showBackdrop={false} image={{ src: journeyMap }}>
+        <ContentBlock id="about" title="About me" shape="pill" popOut backdrop="tertiary" image={{ src: carolSurfskate }}>
+          <Paragraph size="24">Senior Product Designer with a strong interest in complex systems and UX for data-heavy environments.</Paragraph>
           <List size="lg" items={[
             'I enjoy working on products where workflows, constraints and multiple teams intersect.',
             'I act as the bridge between research, product strategy and interface design.',
             'Comfortable navigating ambiguity and helping teams turn ideas into structured product decisions.',
           ]} />
-        </ContentBlock>
-
-        <ContentBlock id="about" title="About me" shape="pill" popOut backdrop="tertiary" image={{ src: carolSurfskate }}>
-          <Paragraph size="24">Senior Product Designer with a strong interest in complex systems and UX for data-heavy environments.</Paragraph>
-          <Headline level={3}>Outside of work</Headline>
+          <Headline level={3} className="subsection-title">Outside of work</Headline>
           <List size="lg" items={['Wannabe surfer since 2017 - still practicing surf-skate turns since 2021.']} />
         </ContentBlock>
       </main>
