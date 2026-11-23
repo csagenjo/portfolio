@@ -1,7 +1,9 @@
 import {
   TopNavigation, Hero, ContentBlock, MediaCard, Headline, Paragraph, List, Footer, Link,
 } from 'cs-design-system';
-import carolFormal from './assets/carol-formal.webp';
+// Retrato con margen transparente a la izquierda: desplaza la figura a la derecha,
+// donde el blob es más ancho, para que se vea más cuerpo (23/11).
+import carolFormal from './assets/carol-formal-hero.webp';
 import logoBbva from './assets/logo-bbva.png';
 import logoIng from './assets/logo-ing.png';
 import logoAlgomi from './assets/logo-algomi.png';
@@ -71,6 +73,7 @@ export default function App() {
         <Hero
           eyebrow="Senior Product Designer"
           title="Hi, I’m Carol Sánchez"
+          backdrop="primary"
           image={{ src: carolFormal, alt: 'Portrait of Carol Sánchez' }}
         >
           <Paragraph size="24">I simplify complex product systems so teams can operate with clarity, control, and confidence.</Paragraph>
@@ -79,7 +82,7 @@ export default function App() {
 
         {/* Las formas de marca solo en el Hero: el resto de bloques van sin backdrop,
             con piezas gráficas y alternando lado. */}
-        <ContentBlock id="portfolio" title="Portfolio" showBackdrop={false} image={{ src: postits }}>
+        <ContentBlock id="portfolio" title="Portfolio" mediaPosition="left" showBackdrop={false} image={{ src: postits }}>
           <Paragraph size="24">These projects focus on simplifying complex systems — from financial operations to internal tools — where multiple roles, workflows, and decisions need to work together seamlessly.</Paragraph>
         </ContentBlock>
 
