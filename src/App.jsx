@@ -8,7 +8,6 @@ import logoAlgomi from './assets/logo-algomi.png';
 import additionalProjects from './assets/additional-projects.webp';
 import carolSurfskate from './assets/carol-surfskate.webp';
 import postits from './assets/graphic-postits.webp';
-import journeyMap from './assets/graphic-journey-map.webp';
 
 const CV_URL = 'https://drive.google.com/file/d/1FkaY_ujU9fgliaxndjLAA89L8em06cVP/view?usp=sharing';
 
@@ -89,16 +88,13 @@ export default function App() {
           {CASE_STUDIES.map((c) => <MediaCard key={c.title} {...c} />)}
         </div>
 
-        <ContentBlock id="how-i-work" title="How I work" mediaPosition="left" showBackdrop={false} image={{ src: journeyMap }}>
+        <ContentBlock id="about" title="About me" shape="pill" popOut backdrop="tertiary" image={{ src: carolSurfskate }}>
+          <Paragraph size="24">Senior Product Designer with a strong interest in complex systems and UX for data-heavy environments.</Paragraph>
           <List size="lg" items={[
             'I enjoy working on products where workflows, constraints and multiple teams intersect.',
             'I act as the bridge between research, product strategy and interface design.',
             'Comfortable navigating ambiguity and helping teams turn ideas into structured product decisions.',
           ]} />
-        </ContentBlock>
-
-        <ContentBlock id="about" title="About me" shape="pill" popOut backdrop="tertiary" image={{ src: carolSurfskate }}>
-          <Paragraph size="24">Senior Product Designer with a strong interest in complex systems and UX for data-heavy environments.</Paragraph>
           <Headline level={3} className="subsection-title">Outside of work</Headline>
           <List size="lg" items={['Wannabe surfer since 2017 - still practicing surf-skate turns since 2021.']} />
         </ContentBlock>
