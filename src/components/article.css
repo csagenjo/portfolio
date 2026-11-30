@@ -1,0 +1,77 @@
+/* Layout 7 · Article / Case study. Solo tokens del sistema; los breakpoints
+   van literales porque CSS no admite var() en @media (igual que tokens.css:
+   Tablet ≥ 768, Desktop ≥ 1024). */
+
+/* Márgenes laterales: layout/margin, centrado dentro de layout/maxWidth
+   (mismo cálculo que .case-studies de la home). */
+.article-header,
+.article-content {
+  --_article-inline: max(var(--ds-layout-margin), calc((100% - var(--ds-layout-max-width)) / 2 + var(--ds-layout-margin)));
+}
+
+/* Back bar: absoluto justo debajo de TopNavigation, encima del Hero, para que
+   la forma del Hero toque el menú. spacing/xl arriba, layout/margin a los lados. */
+.article-header { position: relative; }
+.article-back-bar {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 1;
+  padding-block-start: var(--ds-spacing-xl);
+  padding-inline: var(--_article-inline);
+  pointer-events: none;
+}
+.article-back-bar > * { pointer-events: auto; }
+
+.article-content {
+  display: grid;
+  gap: var(--ds-layout-section);
+  padding: var(--ds-layout-section) var(--_article-inline);
+}
+
+/* Sección: título + cuerpo a spacing/2xl. */
+.article-section {
+  display: grid;
+  gap: var(--ds-spacing-2xl);
+  align-content: start;
+  min-width: 0;
+}
+
+/* Columna de texto: párrafos a spacing/2xl, ancho de lectura layout/textMaxWidth. */
+.article-text {
+  display: grid;
+  gap: var(--ds-spacing-2xl);
+  align-content: start;
+  max-width: var(--ds-layout-text-max-width);
+}
+.article-text strong { font-weight: var(--ds-font-weight-bold); }
+
+/* At a glance: 1 columna en Mobile, 2 en Tablet, 3 en Desktop; filas a spacing/2xl. */
+.article-facts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--ds-spacing-2xl) var(--ds-layout-gutter);
+  margin: 0;
+}
+.article-fact { display: grid; align-content: start; }
+.article-fact dd { margin: 0; }
+
+/* Split y pareja de figuras: apiladas por debajo de 1024 (texto primero),
+   dos columnas iguales con layout/gutter en Desktop. */
+.article-split,
+.article-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-layout-gutter);
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .article-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .article-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .article-split,
+  .article-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -1,6 +1,10 @@
+import { useLayoutEffect } from 'react';
 import {
-  TopNavigation, Hero, ContentBlock, MediaCard, Headline, Paragraph, List, Footer, Link,
+  Hero, ContentBlock, MediaCard, Headline, Paragraph, List,
 } from 'cs-design-system';
+import { SiteNavigation, SiteFooter } from './components/SiteChrome.jsx';
+import AutomaticInterfaceGeneration from './pages/AutomaticInterfaceGeneration.jsx';
+import { useRoute, href, restoreScroll } from './router.js';
 // Retrato con margen transparente a la izquierda: desplaza la figura a la derecha,
 // donde el blob es más ancho, para que se vea más cuerpo (23/11).
 import carolFormal from './assets/carol-formal-hero.webp';
@@ -10,10 +14,10 @@ import logoAlgomi from './assets/logo-algomi.png';
 import additionalProjects from './assets/additional-projects.webp';
 import carolSurfskate from './assets/carol-surfskate.webp';
 import postits from './assets/graphic-postits.webp';
+import cardTokenStack from './assets/case-studies/automatic-interface-generation/card-token-stack.webp';
 
-const CV_URL = 'https://drive.google.com/file/d/1FkaY_ujU9fgliaxndjLAA89L8em06cVP/view?usp=sharing';
-
-// Los case studies siguen en la web de Figma Sites hasta que se monten en código.
+// Los case studies siguen en la web de Figma Sites hasta que se monten en código;
+// los que ya están en código enlazan a su ruta interna (href()).
 const SITE = 'https://csagenjo.figma.site';
 
 const CASE_STUDIES = [
@@ -42,6 +46,14 @@ const CASE_STUDIES = [
     image: { src: logoAlgomi },
   },
   {
+    title: 'Automatic interface generation',
+    subtitle: 'The design system an agent builds with',
+    description: 'Built the token architecture, components and agent-readable docs an AI agent needs to assemble real interfaces from plain-text requirements.',
+    href: href('automatic-interface-generation'),
+    linkLabel: 'Case study',
+    image: { src: cardTokenStack },
+  },
+  {
     title: 'Additional projects',
     description: 'Selected work across different products, showcasing breadth across complex systems and digital services.',
     href: `${SITE}/additional-projects`,
@@ -50,25 +62,10 @@ const CASE_STUDIES = [
   },
 ];
 
-// Footer tal como está en el sistema: enlaces de texto (Link), sin iconos.
-const SOCIAL = [
-  { href: 'https://www.linkedin.com/in/csagenjo/', label: 'LinkedIn' },
-  { href: 'https://www.instagram.com/csagenjo/', label: 'Instagram' },
-  { href: 'mailto:csagenjo@gmail.com', label: 'Email' },
-];
-
-export default function App() {
+function Home() {
   return (
     <>
-      <TopNavigation
-        ariaLabel="Site"
-        logo={<Link href="#top" rightIcon={false}>Carol Sánchez Agenjo</Link>}
-        menuItems={[
-          { id: 'portfolio', label: 'Portfolio', href: '#portfolio' },
-          { id: 'about', label: 'About', href: '#about' },
-          { id: 'contact', label: 'Contact', href: '#contact' },
-        ]}
-      />
+      <SiteNavigation />
       <main id="top">
         <Hero
           eyebrow="Senior Product Designer"
@@ -102,16 +99,21 @@ export default function App() {
           <List size="lg" items={['Wannabe surfer since 2017 - still practicing surf-skate turns since 2021.']} />
         </ContentBlock>
       </main>
-      {/* Footer no acepta id: el ancla de Contact va en un contenedor */}
-      <div id="contact">
-      <Footer
-        links={SOCIAL.map((s) => (
-          <Link key={s.label} href={s.href} variant="accent" size="md" emphasis="medium" rightIcon={false}>{s.label}</Link>
-        ))}
-        action={{ label: 'Download CV', href: CV_URL }}
-        note="Carol Sánchez 2026"
-      />
-      </div>
+      <SiteFooter />
     </>
   );
+}
+
+// Rutas (relativas a /portfolio/). Una ruta desconocida muestra la home.
+const ROUTES = {
+  '': Home,
+  'automatic-interface-generation': AutomaticInterfaceGeneration,
+};
+
+export default function App() {
+  const route = useRoute();
+  const Page = ROUTES[route] ?? Home;
+  // Página nueva pintada: arriba, al ancla, o el scroll guardado con Back/Forward.
+  useLayoutEffect(() => restoreScroll(route), [route]);
+  return <Page />;
 }
