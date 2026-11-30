@@ -14,8 +14,8 @@ import cardPowerOps from './assets/case-studies/powerops/card-powerops.webp';
 import cardAlgomi from './assets/case-studies/algomi/card-algomi.webp';
 import additionalProjects from './assets/additional-projects.webp';
 import carolSurfskate from './assets/carol-surfskate.webp';
-// Post-its: Drive 01 Home/Ilustraciones/Hero · Post-its · 1184×1040 (25/11), hecha sobre la plantilla Blob.
-import postits from './assets/hero-post-its.webp';
+// Post-its: Drive 01 Home/Ilustraciones/Pill pop out · Post-its · 1326×1164 (30/11), plantilla Pill pop out.
+import postits from './assets/pill-pop-out-post-its.webp';
 import cardTokenStack from './assets/case-studies/automatic-interface-generation/card-token-stack.webp';
 
 // Los case studies siguen en la web de Figma Sites hasta que se monten en código;
@@ -79,9 +79,9 @@ function Home() {
           <Paragraph size="24">15+ years designing operational workflows and enterprise platforms across fintech, banking, B2B, and SaaS.</Paragraph>
         </Hero>
 
-        {/* Portfolio: Blob con la ilustración Post-its (30/11, Carol). Un color de
-            marca por bloque: Hero primary, Portfolio secondary, About me tertiary. */}
-        <ContentBlock id="portfolio" title="Portfolio" mediaPosition="left" backdrop="secondary" image={{ src: postits }}>
+        {/* Portfolio: Pill pop out con los post-its sobre warning (amarillo), como en
+            Figma (30/11, Carol). Backdrop de estado solo decorativo. */}
+        <ContentBlock id="portfolio" title="Portfolio" mediaPosition="left" shape="pill" popOut backdrop="warning" image={{ src: postits }}>
           <Paragraph size="24">These projects focus on simplifying complex systems — from financial operations to internal tools — where multiple roles, workflows, and decisions need to work together seamlessly.</Paragraph>
         </ContentBlock>
 
