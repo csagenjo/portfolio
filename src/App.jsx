@@ -79,9 +79,9 @@ function Home() {
           <Paragraph size="24">15+ years designing operational workflows and enterprise platforms across fintech, banking, B2B, and SaaS.</Paragraph>
         </Hero>
 
-        {/* Portfolio: Pill pop out con los post-its sobre warning (amarillo), como en
-            Figma (30/11, Carol). Backdrop de estado solo decorativo. */}
-        <ContentBlock id="portfolio" title="Portfolio" mediaPosition="left" shape="pill" popOut backdrop="warning" image={{ src: postits }}>
+        {/* Portfolio: Pill pop out con los post-its, como en Figma (30/11, Carol).
+            Un color de marca por bloque: Hero primary, Portfolio secondary, About me tertiary. */}
+        <ContentBlock id="portfolio" title="Portfolio" mediaPosition="left" shape="pill" popOut backdrop="secondary" image={{ src: postits }}>
           <Paragraph size="24">These projects focus on simplifying complex systems — from financial operations to internal tools — where multiple roles, workflows, and decisions need to work together seamlessly.</Paragraph>
         </ContentBlock>
 
