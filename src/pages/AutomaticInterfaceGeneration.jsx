@@ -101,7 +101,6 @@ export default function AutomaticInterfaceGeneration() {
             <BodyText lead="A second theme as a stress test:">a Youth theme runs on the same components. Switching it, or switching to dark mode, changes only the token layer.</BodyText>
             <BodyText lead="Token by token, state by state:">each component is built one state at a time and aligned 1:1 with Figma. Nothing is documented until code and Figma match.</BodyText>
             <BodyText lead="Design–code sync:">Claude Code with the Figma MCP integration keeps Figma and the React app aligned, and catches drift in both directions.</BodyText>
-            <BodyText lead="AI in the workflow:">documentation and accessibility notes are produced as part of the build, not added afterwards.</BodyText>
           </>}
           media={[
             <ImageFigure
