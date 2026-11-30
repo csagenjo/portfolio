@@ -8,12 +8,14 @@ import { useRoute, href, restoreScroll } from './router.js';
 // Retrato con margen transparente a la izquierda: desplaza la figura a la derecha,
 // donde el blob es más ancho, para que se vea más cuerpo (23/11).
 import carolFormal from './assets/carol-formal-hero.webp';
-import logoBbva from './assets/logo-bbva.png';
-import logoIng from './assets/logo-ing.png';
-import logoAlgomi from './assets/logo-algomi.png';
+// Tarjetas: la ilustración Card · … · 928×696 de cada caso (Drive, 25/11); nunca un logo.
+import cardBbva from './assets/case-studies/bbva-contact-center/card-bbva-contact-center.webp';
+import cardPowerOps from './assets/case-studies/powerops/card-powerops.webp';
+import cardAlgomi from './assets/case-studies/algomi/card-algomi.webp';
 import additionalProjects from './assets/additional-projects.webp';
 import carolSurfskate from './assets/carol-surfskate.webp';
-import postits from './assets/graphic-postits.webp';
+// Post-its: Drive 01 Home/Ilustraciones/Pill pop out · Post-its · 1326×1164 (30/11), plantilla Pill pop out.
+import postits from './assets/pill-pop-out-post-its.webp';
 import cardTokenStack from './assets/case-studies/automatic-interface-generation/card-token-stack.webp';
 
 // Los case studies siguen en la web de Figma Sites hasta que se monten en código;
@@ -27,7 +29,7 @@ const CASE_STUDIES = [
     description: 'Unified fragmented tools into a single operational workspace, enabling agents and managers to handle customer operations with clarity and control.',
     href: `${SITE}/bbva-contact-center`,
     linkLabel: 'Case study',
-    image: { src: logoBbva },
+    image: { src: cardBbva },
   },
   {
     title: 'PowerOps',
@@ -35,7 +37,7 @@ const CASE_STUDIES = [
     description: 'Structured fragmented operations into a unified system, giving teams visibility and control across workflows, roles, and decisions.',
     href: `${SITE}/powerops`,
     linkLabel: 'Case study',
-    image: { src: logoIng },
+    image: { src: cardPowerOps },
   },
   {
     title: 'Algomi',
@@ -43,7 +45,7 @@ const CASE_STUDIES = [
     description: 'Structured access to complex trading datasets and workflows, enabling institutional traders to act on information with speed and confidence.',
     href: `${SITE}/algomi`,
     linkLabel: 'Case study',
-    image: { src: logoAlgomi },
+    image: { src: cardAlgomi },
   },
   {
     title: 'Automatic interface generation',
@@ -77,9 +79,9 @@ function Home() {
           <Paragraph size="24">15+ years designing operational workflows and enterprise platforms across fintech, banking, B2B, and SaaS.</Paragraph>
         </Hero>
 
-        {/* Las formas de marca solo en el Hero: el resto de bloques van sin backdrop,
-            con piezas gráficas y alternando lado. */}
-        <ContentBlock id="portfolio" title="Portfolio" mediaPosition="left" showBackdrop={false} image={{ src: postits }}>
+        {/* Portfolio: Pill pop out con los post-its, como en Figma (30/11, Carol).
+            Un color de marca por bloque: Hero primary, Portfolio secondary, About me tertiary. */}
+        <ContentBlock id="portfolio" title="Portfolio" mediaPosition="left" shape="pill" popOut backdrop="secondary" image={{ src: postits }}>
           <Paragraph size="24">These projects focus on simplifying complex systems — from financial operations to internal tools — where multiple roles, workflows, and decisions need to work together seamlessly.</Paragraph>
         </ContentBlock>
 
