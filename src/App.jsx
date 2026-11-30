@@ -8,9 +8,10 @@ import { useRoute, href, restoreScroll } from './router.js';
 // Retrato con margen transparente a la izquierda: desplaza la figura a la derecha,
 // donde el blob es más ancho, para que se vea más cuerpo (23/11).
 import carolFormal from './assets/carol-formal-hero.webp';
-import logoBbva from './assets/logo-bbva.png';
-import logoIng from './assets/logo-ing.png';
-import logoAlgomi from './assets/logo-algomi.png';
+// Tarjetas: la ilustración Card · … · 928×696 de cada caso (Drive, 25/11); nunca un logo.
+import cardBbva from './assets/case-studies/bbva-contact-center/card-bbva-contact-center.webp';
+import cardPowerOps from './assets/case-studies/powerops/card-powerops.webp';
+import cardAlgomi from './assets/case-studies/algomi/card-algomi.webp';
 import additionalProjects from './assets/additional-projects.webp';
 import carolSurfskate from './assets/carol-surfskate.webp';
 import postits from './assets/graphic-postits.webp';
@@ -27,7 +28,7 @@ const CASE_STUDIES = [
     description: 'Unified fragmented tools into a single operational workspace, enabling agents and managers to handle customer operations with clarity and control.',
     href: `${SITE}/bbva-contact-center`,
     linkLabel: 'Case study',
-    image: { src: logoBbva },
+    image: { src: cardBbva },
   },
   {
     title: 'PowerOps',
@@ -35,7 +36,7 @@ const CASE_STUDIES = [
     description: 'Structured fragmented operations into a unified system, giving teams visibility and control across workflows, roles, and decisions.',
     href: `${SITE}/powerops`,
     linkLabel: 'Case study',
-    image: { src: logoIng },
+    image: { src: cardPowerOps },
   },
   {
     title: 'Algomi',
@@ -43,7 +44,7 @@ const CASE_STUDIES = [
     description: 'Structured access to complex trading datasets and workflows, enabling institutional traders to act on information with speed and confidence.',
     href: `${SITE}/algomi`,
     linkLabel: 'Case study',
-    image: { src: logoAlgomi },
+    image: { src: cardAlgomi },
   },
   {
     title: 'Automatic interface generation',
