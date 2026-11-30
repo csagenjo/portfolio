@@ -47,14 +47,15 @@ export default function AutomaticInterfaceGeneration() {
       <SiteNavigation />
       <ArticleHeader>
         <BackBar href={href('', '#portfolio')}>Back to portfolio</BackBar>
+        {/* Como en Figma: Hero no tiene subtítulo; el título es la línea H1 entera
+            de case-study.md y Content lleva solo la introducción (Paragraph 24). */}
         <Hero
-          title={TITLE}
+          title={`${TITLE} — The design system an agent builds with`}
           shape="pill"
           popOut
           backdrop="secondary"
           image={{ src: heroTokenStack }}
         >
-          <Paragraph size="24">The design system an agent builds with</Paragraph>
           <Paragraph size="24">An agent that assembles real interfaces from plain-text requirements, using the components of a design system instead of inventing them. I built the foundation it needs, from the token layer up, with Figma as the single source of truth and a working React app on the other side.</Paragraph>
         </Hero>
       </ArticleHeader>
