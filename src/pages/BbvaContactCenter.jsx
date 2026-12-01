@@ -1,6 +1,6 @@
 // Case study · BBVA Contact Center (layout 7).
 // Texto, alts, captions y labels: Drive _Portfolio/02 BBVA Contact Center/
-// Figuras case study/case-study.md (versión final 01/12), palabra por palabra.
+// case-study.md (versión final 01/12), palabra por palabra.
 // Composición: Figma Library CV & Portfolio, 🧪 Graphic elements → 02 BBVA Contact
 // Center → Case study · página completa (Desktop 1452:3372 · Tablet 1453:3801 ·
 // Mobile 1454:4199).
