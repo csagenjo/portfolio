@@ -56,10 +56,48 @@
 .article-fact { display: grid; align-content: start; }
 .article-fact dd { margin: 0; }
 
+/* Título de sección con subtítulo (Paragraph 20 Subtle) a spacing/sm. */
+.article-heading {
+  display: grid;
+  gap: var(--ds-spacing-sm);
+}
+
+/* Highlights (Quick summary): 2 columnas en Mobile y Tablet, 4 en Desktop;
+   layout/gutter entre columnas y filas; título y texto a spacing/xs. */
+.article-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ds-layout-gutter);
+  align-items: start;
+}
+.article-highlight {
+  display: grid;
+  gap: var(--ds-spacing-xs);
+  align-content: start;
+}
+
+/* Rejilla de Card Basic: 1 / 2 / 4 columnas, todas del alto de la fila. */
+.article-card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-layout-gutter);
+}
+.article-card { height: 100%; }
+/* Card no pone padding ni layout: spacing/xl dentro, spacing/md entre piezas. */
+.article-card__content {
+  display: grid;
+  gap: var(--ds-spacing-md);
+  align-content: start;
+  justify-items: start;
+  padding: var(--ds-spacing-xl);
+}
+.article-card__content > :not(svg) { justify-self: stretch; }
+
 /* Split y pareja de figuras: apiladas por debajo de 1024 (texto primero),
    dos columnas iguales con layout/gutter en Desktop. */
 .article-split,
-.article-pair {
+.article-pair,
+.article-split-left {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--ds-layout-gutter);
@@ -68,10 +106,50 @@
 
 @media (min-width: 768px) {
   .article-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .article-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Split · Media left: figura a la izquierda (Figma: 576 en Desktop, 344 en
+     Tablet = la mitad del ancho menos dos gutters) y el texto con el resto. */
+  .article-split-left {
+    grid-template-columns: calc((100% - 2 * var(--ds-layout-gutter)) / 2) minmax(0, 1fr);
+  }
+  .article-split-left__media { order: -1; }
+  .article-split-left .article-text { max-width: none; }
 }
 
 @media (min-width: 1024px) {
   .article-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .article-highlights,
+  .article-card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .article-split,
   .article-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Antes / Después: dos Card Basic, lado a lado y del mismo alto en Desktop,
+   apiladas por debajo. Dentro: spacing/xl de padding y spacing/md entre piezas. */
+.article-compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-layout-gutter);
+}
+.article-compare__content {
+  display: grid;
+  gap: var(--ds-spacing-md);
+  align-content: start;
+  justify-items: start;
+  padding: var(--ds-spacing-xl);
+}
+.article-compare__content > :not(.ds-badge-highlight) { justify-self: stretch; }
+/* Capturas: filas de dos a spacing/sm (una columna en Mobile); entre filas, spacing/md. */
+.article-compare__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-spacing-sm);
+}
+
+@media (min-width: 768px) {
+  .article-compare__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .article-compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

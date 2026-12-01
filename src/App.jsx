@@ -4,6 +4,7 @@ import {
 } from 'cs-design-system';
 import { SiteNavigation, SiteFooter } from './components/SiteChrome.jsx';
 import AutomaticInterfaceGeneration from './pages/AutomaticInterfaceGeneration.jsx';
+import BbvaContactCenter from './pages/BbvaContactCenter.jsx';
 import { useRoute, href, restoreScroll } from './router.js';
 // Retrato con margen transparente a la izquierda: desplaza la figura a la derecha,
 // donde el blob es más ancho, para que se vea más cuerpo (23/11).
@@ -27,7 +28,7 @@ const CASE_STUDIES = [
     title: 'BBVA Contact Center',
     subtitle: 'Multi-role support system',
     description: 'Unified fragmented tools into a single operational workspace, enabling agents and managers to handle customer operations with clarity and control.',
-    href: `${SITE}/bbva-contact-center`,
+    href: href('bbva-contact-center'),
     linkLabel: 'Case study',
     image: { src: cardBbva },
   },
@@ -110,6 +111,7 @@ function Home() {
 const ROUTES = {
   '': Home,
   'automatic-interface-generation': AutomaticInterfaceGeneration,
+  'bbva-contact-center': BbvaContactCenter,
 };
 
 export default function App() {
