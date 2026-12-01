@@ -1,6 +1,6 @@
 // Case study · Automatic interface generation (layout 7).
 // Texto, alts y captions: Drive _Portfolio/05 Automatic interface generation/
-// Figuras case study/case-study.md, palabra por palabra.
+// case-study.md, palabra por palabra.
 // Composición: Figma Library CV & Portfolio, /automatic-interface-generation
 // (Desktop 1279:3841 · Tablet 1288:3533 · Mobile 1288:4171).
 import { useEffect } from 'react';
