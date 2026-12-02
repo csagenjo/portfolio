@@ -92,6 +92,8 @@
   padding: var(--ds-spacing-xl);
 }
 .article-card__content > :not(svg):not(.ds-badge-highlight) { justify-self: stretch; }
+/* Icono de la tarjeta en primary, como en Figma (Icon pinta currentColor). */
+.article-card__content > svg { color: var(--ds-fg-icon-primary); }
 
 /* Split y pareja de figuras: apiladas por debajo de 1024 (texto primero),
    dos columnas iguales con layout/gutter en Desktop. */
