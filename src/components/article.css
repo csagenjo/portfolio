@@ -91,7 +91,9 @@
   justify-items: start;
   padding: var(--ds-spacing-xl);
 }
-.article-card__content > :not(svg) { justify-self: stretch; }
+.article-card__content > :not(svg):not(.ds-badge-highlight) { justify-self: stretch; }
+/* Icono de la tarjeta en primary, como en Figma (Icon pinta currentColor). */
+.article-card__content > svg { color: var(--ds-fg-icon-primary); }
 
 /* Split y pareja de figuras: apiladas por debajo de 1024 (texto primero),
    dos columnas iguales con layout/gutter en Desktop. */
@@ -152,4 +154,74 @@
 
 @media (min-width: 1024px) {
   .article-compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Highlights apilados en Mobile (System snapshot de PowerOps): 1 / 2 / 4 columnas. */
+.article-highlights--stack { grid-template-columns: minmax(0, 1fr); }
+
+/* Split desde Tablet: texto y figura en dos columnas iguales ya en ≥ 768.
+   Split figura primero: figura y texto en dos columnas iguales en Desktop;
+   por debajo apilados, la figura arriba (mismo orden que el DOM). */
+.article-split-tablet,
+.article-split-figure-first {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-layout-gutter);
+  align-items: start;
+}
+.article-split-tablet .article-text,
+.article-split-figure-first .article-text { max-width: none; }
+
+/* Figura de datos (StatsFigure): panel bg/primary-subtle con el radio del marco
+   de Video; caption a image/gap como el de Image. Datos apilados en Mobile,
+   en fila desde Tablet; en Desktop el panel mide lo que el vídeo de al lado (16:9). */
+.article-stats {
+  display: grid;
+  gap: var(--ds-image-gap-generic);
+  margin: 0;
+  min-width: 0;
+}
+.article-stats__panel {
+  display: flex;
+  align-items: center;
+  padding: var(--ds-spacing-3xl) var(--ds-spacing-2xl);
+  border-radius: var(--ds-video-frame-border-radius);
+  background: var(--ds-bg-primary-subtle);
+}
+.article-stats__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-spacing-2xl);
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.article-stats__item {
+  display: grid;
+  gap: var(--ds-spacing-2xs);
+  align-content: start;
+}
+.article-stats__value {
+  font-size: var(--ds-fontSize-headline-display);
+  line-height: var(--ds-lineHeight-headline-display);
+  font-weight: var(--ds-font-weight-bold);
+  color: var(--ds-bg-primary);
+}
+.article-stats figcaption strong { font-weight: var(--ds-font-weight-bold); }
+
+@media (min-width: 768px) {
+  .article-highlights--stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .article-split-tablet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .article-stats__panel { padding-inline: calc(var(--ds-spacing-3xl) + var(--ds-spacing-md)); }
+  .article-stats__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .article-highlights--stack { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* Cinco en fila: Figma las junta a spacing/2xl (224 × 5 en 1216). */
+  .article-card-grid--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--ds-spacing-2xl); }
+  .article-split-figure-first { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .article-stats__panel { aspect-ratio: 16 / 9; }
 }

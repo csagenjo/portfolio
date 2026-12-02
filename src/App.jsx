@@ -5,6 +5,7 @@ import {
 import { SiteNavigation, SiteFooter } from './components/SiteChrome.jsx';
 import AutomaticInterfaceGeneration from './pages/AutomaticInterfaceGeneration.jsx';
 import BbvaContactCenter from './pages/BbvaContactCenter.jsx';
+import PowerOps from './pages/PowerOps.jsx';
 import { useRoute, href, restoreScroll } from './router.js';
 // Retrato con margen transparente a la izquierda: desplaza la figura a la derecha,
 // donde el blob es más ancho, para que se vea más cuerpo (23/11).
@@ -36,7 +37,7 @@ const CASE_STUDIES = [
     title: 'PowerOps',
     subtitle: 'Operational system for complex workflows',
     description: 'Structured fragmented operations into a unified system, giving teams visibility and control across workflows, roles, and decisions.',
-    href: `${SITE}/powerops`,
+    href: href('powerops'),
     linkLabel: 'Case study',
     image: { src: cardPowerOps },
   },
@@ -112,6 +113,7 @@ const ROUTES = {
   '': Home,
   'automatic-interface-generation': AutomaticInterfaceGeneration,
   'bbva-contact-center': BbvaContactCenter,
+  powerops: PowerOps,
 };
 
 export default function App() {
