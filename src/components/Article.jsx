@@ -3,7 +3,7 @@
 // con componentes del sistema (Link, Headline, Text, Paragraph, Image, Video)
 // y los estilos de página de article.css, todos con tokens.
 import { Children, useId } from 'react';
-import { Link, Headline, Text, Paragraph, Image, Video, Card, Icon } from 'cs-design-system';
+import { Link, Headline, Text, Paragraph, Image, Video, Card, Icon, BadgeHighlight } from 'cs-design-system';
 import './article.css';
 
 /** Back bar: Link Small con flecha a la izquierda, encima del Hero (gap 7). */
@@ -53,14 +53,31 @@ export function AtAGlance({ title = 'At a glance', facts }) {
  *                   lectura sigue al de Mobile; Tablet/Desktop lo invierten con CSS)
  *   'stacked'       Stacked · Media full width / Media pair (según el nº de figuras)
  * `text` = los párrafos; `media` = una figura o un array de dos (pair).
+ *   'split-tablet'  Split · Media right ya desde Tablet (dos columnas iguales ≥ 768)
+ *   'split-figure-first'  Figura y texto en dos columnas iguales en Desktop; por
+ *                   debajo apilados con la figura primero (mismo orden en el DOM)
  * `subtitle` = Paragraph 20 Subtle bajo el título (spacing/sm).
+ * `level` = 2 (sección, Headline xl) o 3 (subsección dentro de una sección, Headline lg).
  * `children` = bloques que siguen a las figuras (un h3 con su pareja de vídeos, tarjetas…).
  */
-export function ArticleSection({ title, subtitle, layout = 'text', text, media, children }) {
+export function ArticleSection({ title, subtitle, level = 2, layout = 'text', text, media, children }) {
   const id = useId();
   const figures = Children.toArray(media);
   const textBlock = text != null && <div className="article-text">{text}</div>;
-  const heading = <Headline level={2} size="xl" id={id}>{title}</Headline>;
+  const heading = <Headline level={level} size={level === 2 ? 'xl' : 'lg'} id={id}>{title}</Headline>;
+  if (layout === 'split-tablet' || layout === 'split-figure-first') {
+    return (
+      <section className="article-section" aria-labelledby={id}>
+        {heading}
+        <div className={`article-${layout}`}>
+          {layout === 'split-figure-first' && figures}
+          {textBlock}
+          {layout === 'split-tablet' && figures}
+        </div>
+        {children}
+      </section>
+    );
+  }
   return (
     <section className="article-section" aria-labelledby={id}>
       {subtitle ? (
@@ -95,12 +112,12 @@ export function FigurePair({ children }) {
  * Highlights (Quick summary): Headline xl (h2) + datos clave en 4 / 2 / 2 columnas.
  * Cada uno: Headline lg Primary (h3, la parte en negrita) + Paragraph 16 Subtle.
  */
-export function ArticleHighlights({ title, items }) {
+export function ArticleHighlights({ title, items, stackOnMobile = false }) {
   const id = useId();
   return (
     <section className="article-section" aria-labelledby={id}>
       <Headline level={2} size="xl" id={id}>{title}</Headline>
-      <div className="article-highlights">
+      <div className={stackOnMobile ? 'article-highlights article-highlights--stack' : 'article-highlights'}>
         {items.map(({ title: lead, text }) => (
           <div key={lead} className="article-highlight">
             <Headline level={3} size="lg" color="primary">{lead}</Headline>
@@ -112,9 +129,55 @@ export function ArticleHighlights({ title, items }) {
   );
 }
 
-/** Rejilla de Card Basic de igual alto: 4 en Desktop, 2 en Tablet, 1 en Mobile. */
-export function CardGrid({ children }) {
-  return <div className="article-card-grid">{children}</div>;
+/** Rejilla de Card Basic de igual alto: 4 (o `columns={5}`) en Desktop, 2 en Tablet, 1 en Mobile. */
+export function CardGrid({ columns = 4, children }) {
+  return <div className={columns === 5 ? 'article-card-grid article-card-grid--5' : 'article-card-grid'}>{children}</div>;
+}
+
+/**
+ * Tarjeta de un hito (Transformation journey con fechas): Card Basic con Icon 32 +
+ * badgeHighlight Neutral sin icono (la fecha) + Headline sm + Paragraph 16 Subtle.
+ */
+export function JourneyCard({ icon, date, title, text, level = 3 }) {
+  return (
+    <Card className="article-card">
+      <div className="article-card__content">
+        <Icon name={icon} size="md" />
+        <BadgeHighlight variant="neutral" label={date} />
+        <Headline level={level} size="sm">{title}</Headline>
+        <Paragraph size="16" color="subtle">{text}</Paragraph>
+      </div>
+    </Card>
+  );
+}
+
+/**
+ * Figura de datos (gap: el sistema no tiene un bloque de "stats"): panel
+ * bg/primary-subtle con el radio del marco de Video y, debajo, el caption como
+ * el de Image (título en negrita + descripción, body sm subtle). Cada dato:
+ * cifra con el tamaño Headline display en bg/primary, etiqueta en negrita
+ * (Text 16 Bold) y una línea Paragraph 16 Subtle. Es texto, no una imagen:
+ * una lista que el lector de pantalla lee en orden.
+ */
+export function StatsFigure({ stats, title, description }) {
+  return (
+    <figure className="article-stats">
+      <div className="article-stats__panel">
+        <ul className="article-stats__list" role="list">
+          {stats.map(({ value, label, text }) => (
+            <li key={value} className="article-stats__item">
+              <span className="article-stats__value">{value}</span>
+              <Text size="16" weight="bold">{label}</Text>
+              <Paragraph size="16" color="subtle">{text}</Paragraph>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <figcaption>
+        <Paragraph size="16" color="subtle"><strong>{title}</strong><br />{description}</Paragraph>
+      </figcaption>
+    </figure>
+  );
 }
 
 /** Card Basic con Icon 32 + Paragraph 16 Subtle + Headline sm (título de tarjeta). */
