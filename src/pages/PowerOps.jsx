@@ -179,7 +179,6 @@ export default function PowerOps() {
                 src={videoNavProposals}
                 poster={posterNavProposals}
                 captionsSrc={noSpeechVtt}
-                // Label: case-study.md no trae Alt para este vídeo; texto confirmado por Carol (02/12).
                 label="Clickable prototypes of the As is menu and navigation proposals A, B and C."
                 title="Navigation proposals"
                 description="Clickable prototypes of the As is menu and proposals A, B and C, used in the navigation survey."
@@ -224,7 +223,6 @@ export default function PowerOps() {
             media={
               <ImageFigure
                 src={uxWayOfWorking}
-                // Alt: case-study.md no trae Alt para esta figura; texto confirmado por Carol (02/12).
                 alt="Timeline of the UX way of working in six steps: kick-off, requirements analysis, first proposal, Q&A session with Operations users, iterated proposal and user validation."
                 title="UX way of working for new features"
                 description="A linear process with two design iterations, validated with Operations users."
