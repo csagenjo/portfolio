@@ -5,12 +5,11 @@
 // completa (Desktop 1525:6465 · Tablet 1543:8275 · Mobile 1543:9534). Donde Figma
 // y el texto no coinciden, manda Figma: los títulos de los captions van sin el
 // punto final que llevan en case-study.md.
-// Proporción de las figuras (04/12, Carol): 3:2 en las parejas apaisadas
-// (contextual inquiry, heurísticas, UX plan, paper prototypes) para que no
-// salgan bandas grises arriba y abajo; 4:3 en el resto, como en Figma.
-// Heurísticas, UX plan y paper prototypes miden ~1,44 y dejan un filo gris a los
-// lados: van en cover (recorta 2-3 % por lado solo en la página) hasta que Carol
-// las re-exporte a 3:2; entonces vuelven a contain.
+// Proporción de las figuras (04/12, Carol): solo ratios del sistema, el más
+// cercano a cada imagen y el mismo en las dos de una pareja. 3:2 en contextual
+// inquiry, heurísticas, UX plan y paper prototypes; 1:1 en Concepts 1 y 2
+// (Concept 1 es una pantalla vertical); 4:3 en Concept 3 y AB test. Cada archivo
+// está exportado a la proporción de su marco, así que todas van en contain.
 import { useEffect } from 'react';
 import { Hero, Paragraph, List } from 'cs-design-system';
 import { SiteNavigation, SiteFooter } from '../components/SiteChrome.jsx';
@@ -41,7 +40,7 @@ import posterHybridNav from '../assets/case-studies/algomi/video-final-hybrid-na
 import hybridNavVtt from '../assets/case-studies/algomi/video-final-hybrid-navigation.vtt?url';
 import abTestA from '../assets/case-studies/algomi/ab-test-a-pagination.webp';
 import abTestB from '../assets/case-studies/algomi/ab-test-b-infinite-scroll.webp';
-// Before / After: un archivo por dispositivo (Desktop 16:9, Tablet y Mobile 1:1).
+// Before / After: un archivo por dispositivo (Desktop 3:2, Tablet y Mobile 1:1).
 import beforeAfter from '../assets/case-studies/algomi/before-after-cloud-migration.webp';
 import beforeAfterTablet from '../assets/case-studies/algomi/before-after-cloud-migration-tablet.webp';
 
@@ -185,17 +184,15 @@ export default function Algomi() {
             <FigurePair fromTablet>
               <ImageFigure
                 size="3:2"
-                fit="cover"
                 src={heuristicInquiry}
-                alt="Heuristic evaluation slide, &quot;Visibility of system status&quot;: details of the inquiry landscape hexagons, with notes on colour coding, visual states and icons, and the UX solution."
+                alt="Heuristic evaluation, &quot;Visibility of system status&quot;: details of the inquiry landscape hexagons, with notes on colour coding, visual states, icons and the context menu, and the UX solution (T.01, S.06.01)."
                 title="Heuristic Evaluation: Usability Issues Identified"
                 description="Sample findings from heuristic analysis of the legacy on-premise platform."
               />
               <ImageFigure
                 size="3:2"
-                fit="cover"
                 src={heuristicDealer}
-                alt="Heuristic evaluation slide, &quot;Visibility of system status&quot;: two captures of the dealer landscape with notes on discoverability, sales coverage and system messages, and the UX solution."
+                alt="Heuristic evaluation, &quot;Visibility of system status&quot;: two captures of the dealer landscape with notes on discoverability, sales coverage and system messages, an offline message, and the UX solution (T.02, T.03, S.06.06)."
                 title="Visibility of system status · Dealer landscape"
                 description="These evaluations across multiple screens identified critical usability gaps and informed the tactical and strategic UX plan for cloud migration."
               />
@@ -216,7 +213,6 @@ export default function Algomi() {
             <FigurePair fromTablet>
               <ImageFigure
                 size="3:2"
-                fit="cover"
                 src={uxPlanTactics}
                 alt="&quot;UX Plan – Tactics&quot; table with IDs T.01 to T.06: activity, section, detail, deliverables and people involved."
                 title="UX Strategy: Tactical Roadmap"
@@ -224,7 +220,6 @@ export default function Algomi() {
               />
               <ImageFigure
                 size="3:2"
-                fit="cover"
                 src={uxPlanStrategy}
                 alt="&quot;UX Plan – Strategy&quot; table with IDs S.01 to S.06.01: user research, ideation workshop, bond detail, journeys, UX design solution and high-level architecture."
                 title="UX Strategy: Strategic Roadmap"
@@ -249,7 +244,6 @@ export default function Algomi() {
             <FigurePair fromTablet>
               <ImageFigure
                 size="3:2"
-                fit="cover"
                 src={paperLauncher}
                 alt="Pencil sketch of a workspaces launcher: a list of saved workspaces with checkboxes, next to two table layouts."
                 title="Paper prototypes · Workspaces launcher"
@@ -257,7 +251,6 @@ export default function Algomi() {
               />
               <ImageFigure
                 size="3:2"
-                fit="cover"
                 src={paperList}
                 alt="Pencil sketch of a workspaces list with rows, checkboxes and two buttons at the bottom."
                 title="Paper prototypes · Workspaces list"
@@ -266,14 +259,14 @@ export default function Algomi() {
             </FigurePair>
             <FigurePair fromTablet>
               <ImageFigure
-                size="4:3"
+                size="1:1"
                 src={concept1}
                 alt="Wireframe of the inquiry landscape with a top menu and tabs above a long table of inquiries."
                 title="Concept 1"
                 description="Menu combined with tabs for filtering."
               />
               <ImageFigure
-                size="4:3"
+                size="1:1"
                 src={concept2}
                 alt="Wireframe with a left sidebar of icons and a table of live inquiries filling the rest of the screen."
                 title="Concept 2"
@@ -372,7 +365,7 @@ export default function Algomi() {
           </>}
         >
           <ResponsiveImageFigure
-            desktop={{ src: beforeAfter, size: '16:9' }}
+            desktop={{ src: beforeAfter, size: '3:2' }}
             stacked={{ src: beforeAfterTablet, size: '1:1' }}
             alt="Before and after the cloud migration. Before, on premise: six limited data sources, manual integration, weeks of effort to onboard new sources, limited capacity, high operational cost. After, cloud platform: unlimited data sources, automated API connections, data sources integrated in days, streamlined workflows, reduced operational cost."
             title="Before / After: Cloud migration"
