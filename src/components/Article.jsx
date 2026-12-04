@@ -2,15 +2,23 @@
 // El sistema aún no tiene estas piezas (gaps 7, 8 y 9): aquí se componen solo
 // con componentes del sistema (Link, Headline, Text, Paragraph, Image, Video)
 // y los estilos de página de article.css, todos con tokens.
-import { Children, useId } from 'react';
-import { Link, Headline, Text, Paragraph, Image, Video, Card, Icon, BadgeHighlight } from 'cs-design-system';
+import { Children, useId, useSyncExternalStore } from 'react';
+import {
+  Link, Headline, Text, Paragraph, Image, Video, Card, Icon, BadgeHighlight, VisuallyHidden,
+} from 'cs-design-system';
 import './article.css';
 
-/** Back bar: Link Small con flecha a la izquierda, encima del Hero (gap 7). */
-export function BackBar({ href, children }) {
+/**
+ * Back bar: Link Small con flecha a la izquierda + badgeHighlight Neutral sin
+ * icono con el tipo de página ("Case study"), encima del Hero (gap 7). Como en
+ * Figma (04/12): los dos centrados en vertical, a spacing/md. El badge va dentro
+ * del <nav> para que todo el contenido quede en un landmark (axe: region).
+ */
+export function BackBar({ href, pageType = 'Case study', children }) {
   return (
     <nav className="article-back-bar" aria-label="Back">
       <Link href={href} leftIcon="arrow-left" rightIcon={false}>{children}</Link>
+      {pageType && <BadgeHighlight variant="neutral" label={pageType} />}
     </nav>
   );
 }
@@ -103,9 +111,13 @@ export function ArticleSection({ title, subtitle, level = 2, layout = 'text', te
   );
 }
 
-/** Dos figuras (imagen o vídeo): lado a lado en Desktop, apiladas por debajo. */
-export function FigurePair({ children }) {
-  return <div className="article-pair">{children}</div>;
+/**
+ * Dos figuras (imagen o vídeo): lado a lado en Desktop, apiladas por debajo.
+ * `fromTablet`: lado a lado ya en Tablet (dos columnas iguales ≥ 768) y apiladas
+ * solo en Mobile (Algomi, 04/12).
+ */
+export function FigurePair({ fromTablet = false, children }) {
+  return <div className={fromTablet ? 'article-pair article-pair--tablet' : 'article-pair'}>{children}</div>;
 }
 
 /**
@@ -193,6 +205,74 @@ export function IconCard({ icon, text, title, level = 3 }) {
   );
 }
 
+/**
+ * Filas de Card Basic unidas por flechas (gap: el sistema no tiene un bloque de
+ * "flujo"). Algomi · From heuristic to UX plan. Desktop y Tablet: etiquetas de
+ * columna (Headline xs) y cada fila con sus tarjetas en columnas iguales, del
+ * mismo alto, con un Icon 24 arrow-right entre ellas. Mobile: sin etiquetas,
+ * cada fila apilada con la flecha hacia abajo.
+ * Marcado: <ol> de filas; cada fila, un <ul> con las tarjetas en orden de
+ * lectura. Las etiquetas de columna son visuales (aria-hidden): para el lector
+ * de pantalla cada tarjeta empieza con la etiqueta de su columna como texto
+ * oculto. Las flechas son decorativas (Icon sin label = aria-hidden).
+ * Cada tarjeta: badgeHighlight sin icono + Headline sm (`level`) + Paragraph 16 Subtle.
+ */
+export function CardFlow({ columns, rows, level = 4 }) {
+  return (
+    <div className="article-flow">
+      {/* Headline xs como en Figma, fuera del árbol de accesibilidad (aria-hidden):
+          no son títulos del esquema; su texto llega en cada tarjeta. */}
+      <div className="article-flow__labels" aria-hidden="true">
+        {columns.map((label) => <Headline key={label} level={level} size="xs">{label}</Headline>)}
+      </div>
+      <ol className="article-flow__rows" role="list">
+        {rows.map((cards) => (
+          <li key={cards[0].title}>
+            <ul className="article-flow__row" role="list">
+              {cards.map((c, i) => (
+                <li key={c.title} className="article-flow__cell">
+                  {i > 0 && <Icon name="arrow-right" size="sm" className="article-flow__arrow" />}
+                  <Card className="article-card">
+                    <div className="article-card__content">
+                      <VisuallyHidden>{`${columns[i]}: `}</VisuallyHidden>
+                      <BadgeHighlight variant={c.variant} disabled={c.variant === 'disabled'} label={c.badge} />
+                      <Headline level={level} size="sm">{c.title}</Headline>
+                      <Paragraph size="16" color="subtle">{c.text}</Paragraph>
+                    </div>
+                  </Card>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/*
+ * Breakpoint Desktop del sistema (tokens.css: Desktop ≥ 1024), en JS porque
+ * Image no acepta <picture>/srcset: se elige el archivo y la proporción y solo
+ * se descarga uno.
+ */
+const DESKTOP_QUERY = '(min-width: 1024px)';
+const subscribeDesktop = (cb) => {
+  const mql = window.matchMedia(DESKTOP_QUERY);
+  mql.addEventListener('change', cb);
+  return () => mql.removeEventListener('change', cb);
+};
+const isDesktop = () => window.matchMedia(DESKTOP_QUERY).matches;
+
+/**
+ * Figura con un archivo por dispositivo (gap: Image no tiene `sources`/srcset).
+ * Desktop: `desktop` = { src, size }; Tablet y Mobile: `stacked` = { src, size }.
+ */
+export function ResponsiveImageFigure({ desktop, stacked, alt, title, description }) {
+  const wide = useSyncExternalStore(subscribeDesktop, isDesktop, () => true);
+  const { src, size } = wide ? desktop : stacked;
+  return <ImageFigure key={size} size={size} src={src} alt={alt} title={title} description={description} />;
+}
+
 /** Párrafo de cuerpo (Paragraph 20); `lead` = el arranque en negrita de un punto. */
 export function BodyText({ lead, children }) {
   return (
@@ -203,10 +283,15 @@ export function BodyText({ lead, children }) {
   );
 }
 
-/** Figura de imagen: contain, expandable, caption título + descripción; 16:9 salvo que se diga otra cosa. */
-export function ImageFigure({ size = '16:9', src, alt, title, description }) {
+/**
+ * Figura de imagen: contain, expandable, caption título + descripción; 16:9 salvo
+ * que se diga otra cosa. `fit="cover"` solo como apaño temporal cuando la imagen
+ * casi tiene la proporción del marco y el contain deja un filo gris: recorta ese
+ * filo en la página; la vista ampliada (Enlarge) la sigue mostrando entera.
+ */
+export function ImageFigure({ size = '16:9', fit = 'contain', src, alt, title, description }) {
   return (
-    <Image size={size} fit="contain" expandable src={src} alt={alt} caption={{ title, description }} />
+    <Image size={size} fit={fit} expandable src={src} alt={alt} caption={{ title, description }} />
   );
 }
 
