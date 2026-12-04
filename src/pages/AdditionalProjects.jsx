@@ -270,7 +270,7 @@ function Gallery({ project, onClose }) {
                 poster={s.poster}
                 captionsSrc={noSpeechVtt}
                 label={s.title}
-                caption={<><strong>{s.title}</strong><br />{s.text}</>}
+                caption={s.text ? <><strong>{s.title}</strong><br />{s.text}</> : <strong>{s.title}</strong>}
               />
             )}
             {s?.image && (

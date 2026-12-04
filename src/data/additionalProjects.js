@@ -170,6 +170,9 @@ export const PROJECTS = [
       ['Responsive wireframes (Video)', 'Created responsive Axure prototypes applying Conversion Rate Optimization (CRO) principles to booking forms and key user flows. The design ensured a seamless experience across all devices, removing friction points that previously prevented conversions.', 'harley-medical-group-responsive-wireframes'],
       ['E-commerce experience', 'Designed the marketplace experience for THMG’s product shop, extending the trust-building strategy to e-commerce. Applied marketplace UX best practices to product discovery, checkout flows, and mobile shopping journeys.'],
       ['The results: before and after', 'Rebuilt trust through “Expert Support” clinical content and dedicated men’s experience.'],
+      // Vídeo extra sin diapositiva en el prototipo: título provisional, pendiente de Carol.
+      // Va el último para no mover la numeración de las imágenes (slug-NN = posición).
+      ['Marketplace (Video)', '', 'harley-medical-group-marketplace'],
     ]),
   },
   {
