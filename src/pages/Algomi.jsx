@@ -42,7 +42,9 @@ import beforeAfterTablet from '../assets/case-studies/algomi/before-after-cloud-
 const TITLE = 'Algomi';
 
 // From heuristic to UX plan (Figma: Case study · bloques). Badge Negative =
-// hallazgo, Neutral = táctica, Emphasis = estrategia, Disabled = sin táctica.
+// hallazgo, Neutral = táctica, Emphasis = estrategia. "No tactic" va en Neutral,
+// no en Disabled como en Figma: el texto de Disabled no llega al contraste AA y
+// aquí es información, no un control inactivo (decisión de Carol, 04/12).
 const HEURISTIC_COLUMNS = ['Heuristic finding', 'Tactic · quick win', 'Strategy · long term'];
 const HEURISTIC_ROWS = [
   [
@@ -62,7 +64,7 @@ const HEURISTIC_ROWS = [
   ],
   [
     { variant: 'negative', badge: 'Flexibility and efficiency of use', title: 'Expert traders depended on the mouse', text: 'Frequent actions had no accelerators.' },
-    { variant: 'disabled', badge: 'No tactic', title: 'Straight to strategy', text: 'Too structural for a quick win.' },
+    { variant: 'neutral', badge: 'No tactic', title: 'Straight to strategy', text: 'Too structural for a quick win.' },
     { variant: 'emphasis', badge: 'S.07 · Strategy', title: 'Keyboard shortcuts', text: 'Shortcuts for frequent actions, reducing expert users\' dependency on the mouse.' },
   ],
 ];
