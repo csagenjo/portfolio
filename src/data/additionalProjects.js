@@ -71,8 +71,8 @@ export const PROJECTS = [
     slides: slides('popcoin', [
       ['End-to-end investment platform', 'Complete UX design for Bankinter’s delegated investment service, from marketing site to portfolio simulation, funding operations, and account management.'],
       ['Commercial flow (Desktop video)', 'Marketing journey showing the landing page and how prospects define investment objectives and provide basic data to generate a personalised simulation.', true],
-      ['Simulation results (Mobile video)', 'Onboarding and investment setup. Personalized simulation received by users after login, showing portfolio composition and enabling them to proceed with contracting the service.', true],
-      ['Portfolio management and service cancellation (Mobile video)', 'Dashboard for portfolio monitoring and management, with tabs for portfolio composition, performance evolution, reports, and access to contribution or cancellation flows.', true],
+      ['Simulation results (Mobile video)', 'Onboarding and investment setup. Personalized simulation received by users after login, showing portfolio composition and enabling them to proceed with contracting the service.', 'popcoin-simulation-results'],
+      ['Portfolio management and service cancellation (Mobile video)', 'Dashboard for portfolio monitoring and management, with tabs for portfolio composition, performance evolution, reports, and access to contribution or cancellation flows.', 'popcoin-portfolio-management'],
     ]),
   },
   {
@@ -95,7 +95,7 @@ export const PROJECTS = [
     summary: 'Streamlined peer-to-peer payment flows to reduce friction and increase transaction confidence.',
     slides: slides('ibercaja-pay', [
       ['Home page y sidebar menu', 'Ibercaja Pay app integrating Bizum and mobile payments within the banking platform. Streamlined navigation for quick payments, money transfers, and contactless configurations.'],
-      ['Payments configuration (Video)', 'Mobile prototype showing payment setup flows where users can configure Bizum, manage contacts, and customize notification preferences.', true],
+      ['Payments configuration (Video)', 'Mobile prototype showing payment setup flows where users can configure Bizum, manage contacts, and customize notification preferences.', 'ibercaja-pay-payments-configuration'],
     ]),
   },
   {
