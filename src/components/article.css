@@ -225,3 +225,68 @@
   .article-split-figure-first { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .article-stats__panel { aspect-ratio: 16 / 9; }
 }
+
+/* Back bar: Link + badge del tipo de página, centrados en vertical a spacing/md. */
+.article-back-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-spacing-md);
+}
+
+/* Pareja de figuras desde Tablet: dos columnas iguales ya en ≥ 768. */
+@media (min-width: 768px) {
+  .article-pair--tablet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Flujo de tarjetas (CardFlow). Hueco entre tarjetas = flecha (Icon 24,
+   sizing/sm) con spacing/md a cada lado; la flecha va centrada en ese hueco.
+   Mobile: una columna, sin etiquetas, flecha hacia abajo; filas a spacing/xl.
+   Tablet y Desktop: 3 columnas iguales, tarjetas de la fila del mismo alto,
+   etiquetas encima; filas y etiquetas a layout/gutter. */
+.article-flow {
+  --_flow-gap: calc(2 * var(--ds-spacing-md) + var(--ds-sizing-sm));
+  display: grid;
+  gap: var(--ds-spacing-xl);
+}
+.article-flow__labels { display: none; }
+.article-flow__rows {
+  display: grid;
+  gap: var(--ds-spacing-xl);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.article-flow__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--_flow-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.article-flow__cell { position: relative; min-width: 0; }
+.article-flow__arrow {
+  position: absolute;
+  inset-block-start: calc(-1 * (var(--ds-spacing-md) + var(--ds-sizing-sm)));
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  rotate: 90deg;
+  color: var(--ds-fg-icon-primary);
+}
+
+@media (min-width: 768px) {
+  .article-flow,
+  .article-flow__rows { gap: var(--ds-layout-gutter); }
+  .article-flow__labels,
+  .article-flow__row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--_flow-gap);
+  }
+  .article-flow__arrow {
+    inset-block-start: 50%;
+    inset-inline-start: calc(-1 * (var(--ds-spacing-md) + var(--ds-sizing-sm)));
+    translate: 0 -50%;
+    rotate: none;
+  }
+}

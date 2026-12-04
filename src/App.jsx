@@ -6,6 +6,7 @@ import { SiteNavigation, SiteFooter } from './components/SiteChrome.jsx';
 import AutomaticInterfaceGeneration from './pages/AutomaticInterfaceGeneration.jsx';
 import BbvaContactCenter from './pages/BbvaContactCenter.jsx';
 import PowerOps from './pages/PowerOps.jsx';
+import Algomi from './pages/Algomi.jsx';
 import { useRoute, href, restoreScroll } from './router.js';
 // Retrato con margen transparente a la izquierda: desplaza la figura a la derecha,
 // donde el blob es más ancho, para que se vea más cuerpo (23/11).
@@ -45,7 +46,7 @@ const CASE_STUDIES = [
     title: 'Algomi',
     subtitle: 'Institutional trading data system',
     description: 'Structured access to complex trading datasets and workflows, enabling institutional traders to act on information with speed and confidence.',
-    href: `${SITE}/algomi`,
+    href: href('algomi'),
     linkLabel: 'Case study',
     image: { src: cardAlgomi },
   },
@@ -114,6 +115,7 @@ const ROUTES = {
   'automatic-interface-generation': AutomaticInterfaceGeneration,
   'bbva-contact-center': BbvaContactCenter,
   powerops: PowerOps,
+  algomi: Algomi,
 };
 
 export default function App() {
