@@ -7,7 +7,7 @@
 // Por debajo de 600 px no se arrastra (el dedo hace scroll): solo los botones.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
-  Headline, Paragraph, Text, Chip, Dialog, Scrim, Image, Pagination, LiveRegion,
+  Headline, Paragraph, Text, Chip, Dialog, Scrim, Image, Video, Pagination, LiveRegion,
 } from 'cs-design-system';
 import { SiteNavigation, SiteFooter } from '../components/SiteChrome.jsx';
 import { BackBar } from '../components/Article.jsx';
@@ -15,6 +15,8 @@ import { PostIt } from '../components/PostIt.jsx';
 import { PROJECTS, SECTOR_GROUPS, ROLE_GROUPS } from '../data/additionalProjects.js';
 import { href } from '../router.js';
 import './additional-projects.css';
+// Los vídeos no tienen audio: pista vacía, como en los case studies.
+import noSpeechVtt from '../assets/additional-projects/video-no-speech.vtt?url';
 
 const TITLE = 'Additional projects';
 const MODES = [
@@ -230,7 +232,7 @@ export default function AdditionalProjects() {
 }
 
 function Gallery({ project, onClose }) {
-  const slides = project.slides.filter((s) => s.image);
+  const slides = project.slides.filter((s) => s.image || s.video);
   const [page, setPage] = useState(1);
   const s = slides[page - 1];
   const go = (n) => setPage(Math.min(slides.length, Math.max(1, n)));
@@ -257,7 +259,21 @@ function Gallery({ project, onClose }) {
               <Paragraph size="16" color="subtle">{detail(project)}</Paragraph>
               <Paragraph size="16">{project.summary}</Paragraph>
             </div>
-            {s && (
+            {s?.video && (
+              <Video
+                key={s.video}
+                className="ap-gallery-image"
+                playback="click"
+                size="16:9"
+                fit="contain"
+                src={s.video}
+                poster={s.poster}
+                captionsSrc={noSpeechVtt}
+                label={s.title}
+                caption={<><strong>{s.title}</strong><br />{s.text}</>}
+              />
+            )}
+            {s?.image && (
               <Image
                 key={s.image}
                 className="ap-gallery-image"

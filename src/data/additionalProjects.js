@@ -5,7 +5,8 @@
 // Additional projects", página Selected projects), palabra por palabra.
 // Imágenes: el área de imagen de cada diapositiva, exportada a 2× (2400 px de
 // ancho) desde ese archivo. Las diapositivas de vídeo quedan fuera hasta tener
-// los archivos (video: true).
+// los archivos (pending). Vídeos: copias ligeras (H.264, sin audio) de
+// _Portfolio/06 Additional projects/Videos web.
 //
 // group = el grupo de "By sector" (5 grupos, un color de post-it cada uno).
 // Adif ("Transport & Public sector") va en Public sector: un post-it solo
@@ -13,6 +14,9 @@
 
 const img = import.meta.glob('../assets/additional-projects/*.webp', { eager: true, import: 'default' });
 const pic = (slug, n) => img[`../assets/additional-projects/${slug}-${String(n).padStart(2, '0')}.webp`];
+const vids = import.meta.glob('../assets/additional-projects/video-*.mp4', { eager: true, import: 'default' });
+const vid = (name) => vids[`../assets/additional-projects/video-${name}.mp4`];
+const poster = (name) => img[`../assets/additional-projects/video-${name}-poster.webp`];
 
 export const SECTOR_GROUPS = [
   { id: 'fintech', label: 'Fintech & Banking', color: 'primary' },
@@ -31,9 +35,12 @@ export const ROLE_GROUPS = [
   'Service Design Master Program',
 ];
 
-const slides = (slug, list) => list.map(([title, text, video], i) => (
-  video ? { title, text, video: true } : { title, text, image: pic(slug, i + 1) }
-));
+// Tercer valor: el nombre del vídeo (video-<nombre>.mp4) o true si aún no está.
+const slides = (slug, list) => list.map(([title, text, video], i) => {
+  if (!video) return { title, text, image: pic(slug, i + 1) };
+  if (video === true) return { title, text, pending: true };
+  return { title, text, video: vid(video), poster: poster(video) };
+});
 
 export const PROJECTS = [
   {
@@ -74,7 +81,7 @@ export const PROJECTS = [
     summary: 'Led UX across member, contact-center and back-office tools for a peer-to-peer lending platform.',
     slides: slides('ratesetter', [
       ['Responsive design', 'Mobile-first responsive framework establishing consistent layout patterns, typography hierarchy, and component behavior across all screen sizes for the public-facing loan platform.'],
-      ['Get a quote (Video)', 'End-to-end quote journey showing how users input loan amount, select repayment terms, and receive instant calculations with APR, monthly payments, and total cost breakdown across responsive breakpoints.', true],
+      ['Get a quote (Video)', 'End-to-end quote journey showing how users input loan amount, select repayment terms, and receive instant calculations with APR, monthly payments, and total cost breakdown across responsive breakpoints.', 'ratesetter-get-a-quote'],
       ['Information architecture', 'Card sorting exercise results revealing user mental models for organizing account features, loan management, payments, and portfolio tools, informing the complete sitemap restructure.'],
       ['Visual redesign', 'Complete visual redesign modernizing the member portal interface with updated branding, improved readability, streamlined navigation, and enhanced usability while maintaining familiar user flows.'],
       ['Agent workflow analysis', 'Research documenting contact center agent needs, current system limitations, and pain points in customer support processes to inform back office tool requirements and interface design.'],
@@ -99,7 +106,7 @@ export const PROJECTS = [
       ['The challenge: Making logistics easy for everyone', 'Anyvan, a leading UK transport marketplace, needed to transform their platform to meet mobile-first user demands. I led the responsive redesign to ensure seamless booking experiences across all devices while maintaining the marketplace’s core functionality.'],
       ['User research. Understanding both sides of the marketplace.', 'Conducted comprehensive user research with service providers and customers to identify pain points in the booking experience. Mapped user journeys and analyzed behavioral patterns to inform a mobile-optimized information architecture.'],
       ['Responsive design & Impact', 'Designed mobile-first responsive wireframes prioritising the core booking flow with CRO-enhanced interactions. The responsive marketplace platform designed to remove friction points and make the service accessible to the growing mobile audience.'],
-      ['Interactive booking flow in action (Video)', 'Customers describe their transport needs through an intuitive step-by-step flow, then seamlessly invite service providers to quote on their job. The mobile-first design ensures a frictionless experience across devices, from initial request to provider engagement.', true],
+      ['Interactive booking flow in action (Video)', 'Customers describe their transport needs through an intuitive step-by-step flow, then seamlessly invite service providers to quote on their job. The mobile-first design ensures a frictionless experience across devices, from initial request to provider engagement.', 'anyvan-booking-flow'],
     ]),
   },
   {
@@ -160,7 +167,7 @@ export const PROJECTS = [
     slides: slides('harley-medical-group', [
       ['User research - Personas', 'Following reputation challenges, THMG needed a digital transformation to rebuild trust and differentiate from competitors. I led the UX strategy focusing on credibility, conversion optimization, and responsive design across all touchpoints.'],
       ['Information architecture', 'Redesigned the information architecture through competitive analysis and user research. Introduced an “Expert Support” section to position THMG as a clinical authority and address trust concerns strategically.'],
-      ['Responsive wireframes (Video)', 'Created responsive Axure prototypes applying Conversion Rate Optimization (CRO) principles to booking forms and key user flows. The design ensured a seamless experience across all devices, removing friction points that previously prevented conversions.', true],
+      ['Responsive wireframes (Video)', 'Created responsive Axure prototypes applying Conversion Rate Optimization (CRO) principles to booking forms and key user flows. The design ensured a seamless experience across all devices, removing friction points that previously prevented conversions.', 'harley-medical-group-responsive-wireframes'],
       ['E-commerce experience', 'Designed the marketplace experience for THMG’s product shop, extending the trust-building strategy to e-commerce. Applied marketplace UX best practices to product discovery, checkout flows, and mobile shopping journeys.'],
       ['The results: before and after', 'Rebuilt trust through “Expert Support” clinical content and dedicated men’s experience.'],
     ]),
