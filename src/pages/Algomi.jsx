@@ -8,6 +8,9 @@
 // Proporción de las figuras (04/12, Carol): 3:2 en las parejas apaisadas
 // (contextual inquiry, heurísticas, UX plan, paper prototypes) para que no
 // salgan bandas grises arriba y abajo; 4:3 en el resto, como en Figma.
+// Heurísticas, UX plan y paper prototypes miden ~1,44 y dejan un filo gris a los
+// lados: van en cover (recorta 2-3 % por lado solo en la página) hasta que Carol
+// las re-exporte a 3:2; entonces vuelven a contain.
 import { useEffect } from 'react';
 import { Hero, Paragraph, List } from 'cs-design-system';
 import { SiteNavigation, SiteFooter } from '../components/SiteChrome.jsx';
@@ -182,6 +185,7 @@ export default function Algomi() {
             <FigurePair fromTablet>
               <ImageFigure
                 size="3:2"
+                fit="cover"
                 src={heuristicInquiry}
                 alt="Heuristic evaluation slide, &quot;Visibility of system status&quot;: details of the inquiry landscape hexagons, with notes on colour coding, visual states and icons, and the UX solution."
                 title="Heuristic Evaluation: Usability Issues Identified"
@@ -189,6 +193,7 @@ export default function Algomi() {
               />
               <ImageFigure
                 size="3:2"
+                fit="cover"
                 src={heuristicDealer}
                 alt="Heuristic evaluation slide, &quot;Visibility of system status&quot;: two captures of the dealer landscape with notes on discoverability, sales coverage and system messages, and the UX solution."
                 title="Visibility of system status · Dealer landscape"
@@ -211,6 +216,7 @@ export default function Algomi() {
             <FigurePair fromTablet>
               <ImageFigure
                 size="3:2"
+                fit="cover"
                 src={uxPlanTactics}
                 alt="&quot;UX Plan – Tactics&quot; table with IDs T.01 to T.06: activity, section, detail, deliverables and people involved."
                 title="UX Strategy: Tactical Roadmap"
@@ -218,6 +224,7 @@ export default function Algomi() {
               />
               <ImageFigure
                 size="3:2"
+                fit="cover"
                 src={uxPlanStrategy}
                 alt="&quot;UX Plan – Strategy&quot; table with IDs S.01 to S.06.01: user research, ideation workshop, bond detail, journeys, UX design solution and high-level architecture."
                 title="UX Strategy: Strategic Roadmap"
@@ -242,6 +249,7 @@ export default function Algomi() {
             <FigurePair fromTablet>
               <ImageFigure
                 size="3:2"
+                fit="cover"
                 src={paperLauncher}
                 alt="Pencil sketch of a workspaces launcher: a list of saved workspaces with checkboxes, next to two table layouts."
                 title="Paper prototypes · Workspaces launcher"
@@ -249,6 +257,7 @@ export default function Algomi() {
               />
               <ImageFigure
                 size="3:2"
+                fit="cover"
                 src={paperList}
                 alt="Pencil sketch of a workspaces list with rows, checkboxes and two buttons at the bottom."
                 title="Paper prototypes · Workspaces list"

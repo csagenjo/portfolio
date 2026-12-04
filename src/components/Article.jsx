@@ -283,10 +283,15 @@ export function BodyText({ lead, children }) {
   );
 }
 
-/** Figura de imagen: contain, expandable, caption título + descripción; 16:9 salvo que se diga otra cosa. */
-export function ImageFigure({ size = '16:9', src, alt, title, description }) {
+/**
+ * Figura de imagen: contain, expandable, caption título + descripción; 16:9 salvo
+ * que se diga otra cosa. `fit="cover"` solo como apaño temporal cuando la imagen
+ * casi tiene la proporción del marco y el contain deja un filo gris: recorta ese
+ * filo en la página; la vista ampliada (Enlarge) la sigue mostrando entera.
+ */
+export function ImageFigure({ size = '16:9', fit = 'contain', src, alt, title, description }) {
   return (
-    <Image size={size} fit="contain" expandable src={src} alt={alt} caption={{ title, description }} />
+    <Image size={size} fit={fit} expandable src={src} alt={alt} caption={{ title, description }} />
   );
 }
 
