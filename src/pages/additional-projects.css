@@ -1,0 +1,60 @@
+/* Additional projects: estilos de página, solo tokens del sistema. Mismo
+   ancho máximo y márgenes que los case studies (layout/maxWidth, layout/margin). */
+.ap-page {
+  --_ap-inline: max(var(--ds-layout-margin), calc((100% - var(--ds-layout-max-width)) / 2 + var(--ds-layout-margin)));
+  display: grid;
+  gap: var(--ds-spacing-2xl);
+  padding: var(--ds-spacing-xl) var(--_ap-inline) var(--ds-layout-section);
+}
+/* El Back bar de los case studies flota sobre el Hero; aquí no hay Hero */
+.ap-back .article-back-bar { position: static; padding: 0; }
+.ap-header { display: grid; gap: var(--ds-spacing-md); max-width: var(--ds-layout-text-max-width); }
+
+.ap-board-section { display: grid; gap: var(--ds-spacing-xl); }
+.ap-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-spacing-md); }
+.ap-chips { display: flex; flex-wrap: wrap; }
+.ap-count { margin-inline-start: auto; }
+
+/* Tablero: punteado sobre bg/subtle, como una pizarra de card sorting */
+.ap-board {
+  position: relative;
+  box-sizing: content-box;
+  padding: var(--ds-spacing-2xl);
+  background-color: var(--ds-bg-subtle);
+  background-image: radial-gradient(var(--ds-borderColor-subtle) 1.5px, transparent 1.5px);
+  background-size: var(--ds-spacing-2xl) var(--ds-spacing-2xl);
+  border-radius: var(--ds-border-radius-xl);
+  transition: height 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  overflow: hidden;
+}
+.ap-board .ap-note,
+.ap-group-label {
+  position: absolute;
+  inset-block-start: var(--ds-spacing-2xl);
+  inset-inline-start: var(--ds-spacing-2xl);
+  margin: 0;
+}
+.ap-board .ap-note {
+  width: var(--post-it-w);
+  height: var(--post-it-h);
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s;
+  cursor: pointer;
+}
+.ap-board--drag .ap-note { touch-action: none; cursor: grab; }
+.ap-board--drag .ap-note.post-it--dragging { cursor: grabbing; }
+.ap-group-label { white-space: nowrap; transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); animation: ap-fade 0.4s 0.25s both; }
+@keyframes ap-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Galería: Dialog fullScreen sobre Scrim, con aire alrededor desde Tablet */
+.ap-gallery-layer { position: fixed; inset: 0; z-index: 100; }
+.ap-gallery-layer > .ds-scrim { position: absolute; inset: 0; }
+.ap-gallery-frame { position: absolute; inset: 0; }
+@media (min-width: 768px) {
+  .ap-gallery-frame { inset: var(--ds-spacing-2xl); }
+}
+.ap-gallery { display: grid; gap: var(--ds-spacing-xl); padding: var(--ds-spacing-xl); }
+.ap-gallery-intro { display: grid; gap: var(--ds-spacing-xs); max-width: var(--ds-layout-text-max-width); }
+/* La imagen cabe entera en la pantalla: 16:9 limitado por el alto disponible */
+.ap-gallery-image { width: 100%; max-width: min(100%, calc((100vh - 26rem) * 16 / 9)); justify-self: center; }
+.ap-gallery-nav { display: flex; justify-content: center; }
+.ap-group-count { color: var(--ds-fg-body-subtle); font-size: var(--ds-fontSize-body-xs); font-weight: var(--ds-font-weight-regular); }
