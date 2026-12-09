@@ -26,7 +26,8 @@ const MODES = [
   { id: 'role', label: 'By role' },
 ];
 const COLOR = Object.fromEntries(SECTOR_GROUPS.map((g) => [g.id, g.color]));
-const YEAR_GROUPS = [[2009, '2009'], [2010, '2010'], [2014, '2014–2015'], [2016, '2016'], [2017, '2017'], [2018, '2018']];
+// Más recientes primero (04/12, Carol): en móvil un 2009 arriba no invita a seguir bajando.
+const YEAR_GROUPS = [[2018, '2018'], [2017, '2017'], [2016, '2016'], [2014, '2014–2015'], [2010, '2010'], [2009, '2009']];
 
 function groupsFor(mode) {
   if (mode === 'sector') return SECTOR_GROUPS.map((g) => ({ label: g.label, items: PROJECTS.filter((p) => p.group === g.id) }));
