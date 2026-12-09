@@ -1,4 +1,4 @@
-// Additional projects — tablero de card sorting (04/12, Carol).
+// Additional projects — tablero de card sorting (09/12, Carol).
 // Los 14 proyectos son post-its que se pueden arrastrar; los botones All /
 // By sector / By year / By role los agrupan (la forma de ordenar sin arrastrar,
 // WCAG 2.5.7). Un clic en un post-it abre su galería: Dialog fullScreen del
@@ -26,7 +26,7 @@ const MODES = [
   { id: 'role', label: 'By role' },
 ];
 const COLOR = Object.fromEntries(SECTOR_GROUPS.map((g) => [g.id, g.color]));
-// Más recientes primero (04/12, Carol): en móvil un 2009 arriba no invita a seguir bajando.
+// Más recientes primero (09/12, Carol): en móvil un 2009 arriba no invita a seguir bajando.
 const YEAR_GROUPS = [[2018, '2018'], [2017, '2017'], [2016, '2016'], [2014, '2014–2015'], [2010, '2010'], [2009, '2009']];
 
 function groupsFor(mode) {
