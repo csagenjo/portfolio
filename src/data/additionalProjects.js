@@ -85,7 +85,12 @@ export const PROJECTS = [
       ['Mortgages', 'Methodology applied for Mortgage-linked Insurance products user testing'],
       ['A/B/C Testing', 'Prototypes tested and UX recommendations based on findings'],
       ['Insurances (Video)', 'Product page for identified customer', 'openbank-insurances'],
-      ['Onboarding', 'New customer’s identification through Video call with Contact center, allowed a 100% digital onboarding'],
+      ['Onboarding', 'New customer’s identification through Video call with Contact center, allowed a 100% digital onboarding', null, [
+        { title: 'Onboarding · Entry points', text: '“Become a customer” calls to action in the product teasers and highlights, so new customers can start the onboarding from any financial product.' },
+        { title: 'Onboarding · Process steps', text: 'A 100% digital journey: ID document (NIF or NIE), IBAN created from the details provided, identity form, optional co-holders, questions about professional activity and account use, and identity validation.' },
+        { title: 'Onboarding · Become a customer', text: 'Home page component explaining the three steps: complete your details, confirm your identity and sign electronically.' },
+        { title: 'Onboarding · Video call identification', text: 'Customers confirm their identity with an IBAN from another bank or through a video call with a Contact Centre agent, with no need to visit a branch.' },
+      ]],
     ]),
   },
   {
