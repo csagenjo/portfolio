@@ -186,7 +186,7 @@ export const PROJECTS = [
       ['The challenge', 'How might we connect families with linguistic and cultural interests to enable direct language exchange experiences abroad for their children (ages 8-18) with native families, without intermediaries?'],
       ['How we did it', 'We have spoken with 15 families with children between the ages of 8 and 18, who consider language learning, and English in particular, very important for their children’s professional success.'],
       ['Solution', 'A direct exchange platform enabling Spanish and English families to connect and send their children abroad for authentic language learning and cultural immersion in a trusted environment.'],
-      ['Business Model Canvan', 'A comprehensive business model framework defining key partnerships, activities, resources, value propositions, customer relationships, channels, customer segments, cost structure, and revenue streams for the Match&Go language exchange platform.'],
+      ['Business Model Canvas', 'A comprehensive business model framework defining key partnerships, activities, resources, value propositions, customer relationships, channels, customer segments, cost structure, and revenue streams for the Match&Go language exchange platform.'],
     ]),
   },
   {
