@@ -80,7 +80,7 @@ export const PROJECTS = [
   {
     id: 'openbank', name: 'Openbank', tag: 'Fintech & Banking', group: 'fintech',
     role: 'Sr UX Designer', org: 'Globant', year: '2017', yearSort: 2017,
-    summary: 'Optimised mortgage and insurance journeys through data-driven experimentation.',
+    summary: 'Optimised mortgage and insurance journeys through data-driven experimentation, and designed a 100% digital onboarding with video call identification.',
     slides: slides('openbank', [
       ['Mortgage UX research · Methodology', 'User testing of home insurance combined with mortgages: contextual observation, task analysis and user perception, with interviews at the end of each session. Two scenarios: buying a home or buying a second home.'],
       ['Mortgage UX research · A/B/C testing', 'Three prototypes tested: A) disclaimer under the mortgage results, B) disclaimer and link, C) home insurance component. B caused the least friction and was recommended.'],
