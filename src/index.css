@@ -23,3 +23,33 @@ main { display: block; }
 /* Subtítulo dentro de un bloque (About me → Outside of work): separado del
    párrafo de arriba el doble del hueco normal entre textos. */
 .subsection-title { margin-top: var(--ds-spacing-xl); }
+
+/* Writing (home): lista ligera de artículos de Medium, mismo ancho que Case studies. */
+.writing {
+  display: grid;
+  justify-items: start;
+  gap: var(--ds-layout-gutter);
+  padding: 0
+    max(var(--ds-layout-margin), calc((100% - var(--ds-layout-max-width)) / 2 + var(--ds-layout-margin)))
+    var(--ds-layout-section);
+}
+.writing-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ds-spacing-xl); width: 100%; }
+.writing-item {
+  display: grid;
+  justify-items: start;
+  gap: var(--ds-spacing-xs);
+  padding-top: var(--ds-spacing-lg);
+  border-top: 1px solid var(--ds-borderColor-subtle);
+  max-width: 48rem;
+}
+
+/* Back to top: botón flotante abajo a la derecha, por encima del contenido
+   y por debajo de la galería (Scrim/Dialog). */
+.back-to-top {
+  position: fixed;
+  right: var(--ds-layout-margin);
+  bottom: var(--ds-layout-margin);
+  z-index: 10;
+  /* Sombra que sigue la forma del botón (no la del área de foco). */
+  filter: drop-shadow(0 3px 6px var(--ds-opacity-shadow-penumbra)) drop-shadow(0 1px 3px var(--ds-opacity-shadow-umbra));
+}
