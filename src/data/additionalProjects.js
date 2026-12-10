@@ -3,8 +3,9 @@
 // csagenjo.figma.site/additional-projects (04/12). Resumen y textos de cada
 // imagen: las diapositivas del prototipo de galería (Figma "Carol Sanchez >
 // Additional projects", página Selected projects), palabra por palabra.
-// Imágenes: el área de imagen de cada diapositiva, exportada a 2× (2400 px de
-// ancho) desde ese archivo. Las diapositivas de vídeo quedan fuera hasta tener
+// Imágenes: las originales de cada diapositiva (sin el recorte del prototipo),
+// recortadas a su contenido y encajadas en 16:9 con fondo transparente; los
+// tableros con varias pantallas se parten en varias imágenes (10/12). Las diapositivas de vídeo quedan fuera hasta tener
 // los archivos (pending). Vídeos: copias ligeras (H.264, sin audio) de
 // _Portfolio/06 Additional projects/Videos web.
 //
@@ -13,7 +14,12 @@
 // puede estar en un sitio.
 
 const img = import.meta.glob('../assets/additional-projects/*.webp', { eager: true, import: 'default' });
-const pic = (slug, n) => img[`../assets/additional-projects/${slug}-${String(n).padStart(2, '0')}.webp`];
+// Cada diapositiva del prototipo puede dar varias imágenes (slug-NN-1, -2…):
+// los tableros anchos o altos se parten en piezas que llenan el 16:9 del visor.
+const pics = (slug, n) => {
+  const prefix = `../assets/additional-projects/${slug}-${String(n).padStart(2, '0')}-`;
+  return Object.keys(img).filter((k) => k.startsWith(prefix)).sort().map((k) => img[k]);
+};
 const vids = import.meta.glob('../assets/additional-projects/video-*.mp4', { eager: true, import: 'default' });
 const vid = (name) => vids[`../assets/additional-projects/video-${name}.mp4`];
 const poster = (name) => img[`../assets/additional-projects/video-${name}-poster.webp`];
@@ -37,7 +43,7 @@ export const ROLE_GROUPS = [
 
 // Tercer valor: el nombre del vídeo (video-<nombre>.mp4) o true si aún no está.
 const slides = (slug, list) => list.map(([title, text, video], i) => {
-  if (!video) return { title, text, image: pic(slug, i + 1) };
+  if (!video) return { title, text, images: pics(slug, i + 1) };
   if (video === true) return { title, text, pending: true };
   return { title, text, video: vid(video), poster: poster(video) };
 });

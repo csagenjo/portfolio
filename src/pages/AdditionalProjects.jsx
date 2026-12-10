@@ -233,7 +233,12 @@ export default function AdditionalProjects() {
 }
 
 function Gallery({ project, onClose }) {
-  const slides = project.slides.filter((s) => s.image || s.video);
+  // Una vista por imagen: las piezas de un mismo tablero repiten el título y
+  // solo la primera lleva el texto.
+  const slides = project.slides.flatMap((sl) => (
+    sl.video ? [sl]
+      : (sl.images || []).map((image, k) => ({ title: sl.title, text: k === 0 ? sl.text : '', image }))
+  ));
   const [page, setPage] = useState(1);
   const s = slides[page - 1];
   const go = (n) => setPage(Math.min(slides.length, Math.max(1, n)));
@@ -282,7 +287,7 @@ function Gallery({ project, onClose }) {
                 fit="contain"
                 src={s.image}
                 alt=""
-                caption={{ title: s.title, description: s.text }}
+                caption={s.text ? { title: s.title, description: s.text } : { title: s.title }}
               />
             )}
             {slides.length > 1 && (
