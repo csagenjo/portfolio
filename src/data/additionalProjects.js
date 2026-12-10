@@ -82,10 +82,13 @@ export const PROJECTS = [
     role: 'Sr UX Designer', org: 'Globant', year: '2017', yearSort: 2017,
     summary: 'Optimised mortgage and insurance journeys through data-driven experimentation.',
     slides: slides('openbank', [
-      ['Mortgages', 'Methodology applied for Mortgage-linked Insurance products user testing'],
-      ['A/B/C Testing', 'Prototypes tested and UX recommendations based on findings'],
+      ['Mortgages', 'Methodology applied for Mortgage-linked Insurance products user testing', null,
+        [null, { title: 'Mortgages · Test objective' }, { title: 'Mortgages · Methodology' }]],
+      ['A/B/C Testing', 'Prototypes tested and UX recommendations based on findings', null,
+        [{ title: 'A/B/C Testing · Test A: disclaimer' }, { title: 'A/B/C Testing · Test B: disclaimer and link' }, { title: 'A/B/C Testing · Test C: home insurance component' }, { title: 'A/B/C Testing · UX recommendations' }]],
       ['Insurances', 'Product page for identified customer'],
-      ['Onboarding', 'New customer’s identification through Video call with Contact center, allowed a 100% digital onboarding'],
+      ['Onboarding', 'New customer’s identification through Video call with Contact center, allowed a 100% digital onboarding', null,
+        [{ title: 'Onboarding · Business requirements' }, { title: 'Onboarding · Entry point: header CTA' }, { title: 'Onboarding · Entry point: home page' }, { title: 'Onboarding · Entry point: product teasers' }, { title: 'Onboarding · Design principles' }, { title: 'Onboarding · Process steps' }, { title: 'Onboarding · Video call identification' }, { title: 'Onboarding · Video call script' }]],
     ]),
   },
   {
