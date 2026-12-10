@@ -233,11 +233,11 @@ export default function AdditionalProjects() {
 }
 
 function Gallery({ project, onClose }) {
-  // Una vista por imagen: las piezas de un mismo tablero repiten el título y
-  // solo la primera lleva el texto.
+  // Una vista por imagen: las piezas de un mismo tablero repiten título y texto
+  // (10/12, Carol: ninguna imagen sin su texto explicativo).
   const slides = project.slides.flatMap((sl) => (
     sl.video ? [sl]
-      : (sl.images || []).map((image, k) => ({ title: sl.title, text: k === 0 ? sl.text : '', image }))
+      : (sl.images || []).map((image) => ({ title: sl.title, text: sl.text, image }))
   ));
   const [page, setPage] = useState(1);
   const s = slides[page - 1];
