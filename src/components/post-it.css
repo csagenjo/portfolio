@@ -1,0 +1,62 @@
+/* Post-it (pieza del portfolio). Solo tokens del sistema, los mismos que la
+   pieza de Figma: superficies medium (marca y estado), spacing xl/lg/xs,
+   radios sm + xl (esquina doblada), sombra de Card, foco y velo de hover. */
+.post-it {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--ds-spacing-lg);
+  padding: var(--ds-spacing-xl);
+  background: var(--_post-it-bg);
+  border-radius: var(--ds-border-radius-sm) var(--ds-border-radius-sm) var(--ds-border-radius-xl) var(--ds-border-radius-sm);
+  box-shadow: var(--ds-card-shadow);
+  box-sizing: border-box;
+  text-align: left;
+}
+.post-it--primary   { --_post-it-bg: var(--ds-bg-primary-medium); }
+.post-it--secondary { --_post-it-bg: var(--ds-bg-secondary-medium); }
+.post-it--tertiary  { --_post-it-bg: var(--ds-bg-tertiary-medium); }
+.post-it--info      { --_post-it-bg: var(--ds-bg-surface-info-medium); }
+.post-it--success   { --_post-it-bg: var(--ds-bg-surface-success-medium); }
+.post-it--warning   { --_post-it-bg: var(--ds-bg-surface-warning-medium); }
+
+.post-it__header { display: flex; flex-direction: column; gap: var(--ds-spacing-xs); }
+
+/* Velo de hover */
+.post-it::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.post-it--interactive:hover::before { background: var(--ds-opacity-hover-default); }
+
+/* El título abre la nota; su área cubre la nota entera */
+.post-it__action {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  text-align: inherit;
+  cursor: inherit;
+}
+.post-it__action::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.post-it__action:focus-visible { outline: none; }
+.post-it:has(.post-it__action:focus-visible) {
+  outline: var(--ds-border-width-lg) solid var(--ds-borderColor-focus-outer);
+  outline-offset: var(--ds-border-width-lg);
+  box-shadow: 0 0 0 var(--ds-border-width-lg) var(--ds-borderColor-focus-inner), var(--ds-card-shadow);
+}
+
+.post-it--dragging {
+  box-shadow: var(--ds-card-shadow), 0 16px 24px -4px var(--ds-opacity-shadow-umbra-strong);
+}
+
+@media (forced-colors: active) {
+  .post-it { outline: 1px solid CanvasText; }
+  .post-it:has(.post-it__action:focus-visible) { outline-color: Highlight; }
+}

@@ -7,6 +7,7 @@ import AutomaticInterfaceGeneration from './pages/AutomaticInterfaceGeneration.j
 import BbvaContactCenter from './pages/BbvaContactCenter.jsx';
 import PowerOps from './pages/PowerOps.jsx';
 import Algomi from './pages/Algomi.jsx';
+import AdditionalProjects from './pages/AdditionalProjects.jsx';
 import { useRoute, href, restoreScroll } from './router.js';
 // Retrato con margen transparente a la izquierda: desplaza la figura a la derecha,
 // donde el blob es más ancho, para que se vea más cuerpo (23/11).
@@ -20,10 +21,6 @@ import carolSurfskate from './assets/carol-surfskate.webp';
 // Post-its: Drive 01 Home/Ilustraciones/Pill pop out · Post-its · 1326×1164 (30/11), plantilla Pill pop out.
 import postits from './assets/pill-pop-out-post-its.webp';
 import cardTokenStack from './assets/case-studies/automatic-interface-generation/card-token-stack.webp';
-
-// Los case studies siguen en la web de Figma Sites hasta que se monten en código;
-// los que ya están en código enlazan a su ruta interna (href()).
-const SITE = 'https://csagenjo.figma.site';
 
 const CASE_STUDIES = [
   {
@@ -61,7 +58,7 @@ const CASE_STUDIES = [
   {
     title: 'Additional projects',
     description: 'Selected work across different products, showcasing breadth across complex systems and digital services.',
-    href: `${SITE}/additional-projects`,
+    href: href('additional-projects'),
     linkLabel: 'View all projects',
     image: { src: additionalProjects },
   },
@@ -116,6 +113,7 @@ const ROUTES = {
   'bbva-contact-center': BbvaContactCenter,
   powerops: PowerOps,
   algomi: Algomi,
+  'additional-projects': AdditionalProjects,
 };
 
 export default function App() {
