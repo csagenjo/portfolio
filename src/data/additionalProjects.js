@@ -84,7 +84,7 @@ export const PROJECTS = [
     slides: slides('openbank', [
       ['Mortgages', 'Methodology applied for Mortgage-linked Insurance products user testing'],
       ['A/B/C Testing', 'Prototypes tested and UX recommendations based on findings'],
-      ['Insurances', 'Product page for identified customer'],
+      ['Insurances (Video)', 'Product page for identified customer', 'openbank-insurances'],
       ['Onboarding', 'New customer’s identification through Video call with Contact center, allowed a 100% digital onboarding'],
     ]),
   },
