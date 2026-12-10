@@ -43,10 +43,13 @@ main { display: block; }
   max-width: 48rem;
 }
 
-/* Back to top: al final de cada página, encima del footer. */
+/* Back to top: botón flotante abajo a la derecha, por encima del contenido
+   y por debajo de la galería (Scrim/Dialog). */
 .back-to-top {
-  display: flex;
-  justify-content: flex-end;
-  padding: var(--ds-spacing-lg)
-    max(var(--ds-layout-margin), calc((100% - var(--ds-layout-max-width)) / 2 + var(--ds-layout-margin)));
+  position: fixed;
+  right: var(--ds-layout-margin);
+  bottom: var(--ds-layout-margin);
+  z-index: 10;
+  /* Sombra que sigue la forma del botón (no la del área de foco). */
+  filter: drop-shadow(0 3px 6px var(--ds-opacity-shadow-penumbra)) drop-shadow(0 1px 3px var(--ds-opacity-shadow-umbra));
 }

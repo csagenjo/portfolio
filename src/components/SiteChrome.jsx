@@ -1,4 +1,5 @@
-import { TopNavigation, Footer, Link } from 'cs-design-system';
+import { useEffect, useState } from 'react';
+import { TopNavigation, Footer, Link, IconButton } from 'cs-design-system';
 import { href } from '../router.js';
 
 const CV_URL = 'https://drive.google.com/file/d/1FkaY_ujU9fgliaxndjLAA89L8em06cVP/view?usp=sharing';
@@ -35,12 +36,27 @@ function backToTop() {
   document.querySelector('header a, nav a')?.focus({ preventScroll: true });
 }
 
+// Botón flotante: aparece cuando ya se ha bajado más de una pantalla.
+function BackToTop() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setShow(window.scrollY > window.innerHeight * 0.8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  if (!show) return null;
+  return (
+    <div className="back-to-top">
+      <IconButton icon="arrow-up" ariaLabel="Back to top" title="Back to top" type="accent" variant="primary" size="large" onClick={backToTop} />
+    </div>
+  );
+}
+
 export function SiteFooter() {
   return (
     <>
-    <div className="back-to-top">
-      <Link onClick={backToTop} leftIcon="arrow-up" rightIcon={false} size="md" variant="accent" emphasis="medium">Back to top</Link>
-    </div>
+    <BackToTop />
     {/* Footer no acepta id: el ancla de Contact va en un contenedor */}
     <div id="contact">
       <Footer

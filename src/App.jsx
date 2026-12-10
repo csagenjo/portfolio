@@ -72,7 +72,6 @@ const ARTICLES = [
     href: 'https://medium.com/@csagenjo/how-i-work-with-ai-without-it-making-things-up-feb109303f22',
     meta: '28 Oct 2026 · 4 min read',
     excerpt: 'The most useful lesson I’ve learned from building a design system with AI has nothing to do with code.',
-    spanish: 'https://medium.com/@csagenjo/c%C3%B3mo-trabajo-con-ia-sin-que-invente-2693cae78da0',
   },
   {
     // Escrito en español: título y entradilla traducidos, y aviso del idioma.
@@ -94,9 +93,6 @@ function Writing() {
             <Link href={a.href} hrefLang={a.hrefLang} external variant="accent" size="lg" emphasis="medium" rightIcon={false}>{a.title}</Link>
             <Paragraph size="14" color="subtle">{a.meta}</Paragraph>
             <Paragraph>{a.excerpt}</Paragraph>
-            {a.spanish && (
-              <Link href={a.spanish} external size="sm" rightIcon={false} lang="es">Leer en español</Link>
-            )}
           </li>
         ))}
       </ul>
