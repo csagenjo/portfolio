@@ -1,6 +1,6 @@
 import { useLayoutEffect } from 'react';
 import {
-  Hero, ContentBlock, MediaCard, Headline, Paragraph, List,
+  Hero, ContentBlock, MediaCard, Headline, Paragraph, List, Link,
 } from 'cs-design-system';
 import { SiteNavigation, SiteFooter } from './components/SiteChrome.jsx';
 import AutomaticInterfaceGeneration from './pages/AutomaticInterfaceGeneration.jsx';
@@ -64,6 +64,47 @@ const CASE_STUDIES = [
   },
 ];
 
+// Writing: artículos de Medium (lista ligera, opción B, 10/12). El texto de
+// cada artículo es su primera frase en Medium; no se inventa resumen.
+const ARTICLES = [
+  {
+    title: 'How I work with AI without it making things up',
+    href: 'https://medium.com/@csagenjo/how-i-work-with-ai-without-it-making-things-up-feb109303f22',
+    meta: '28 Oct 2026 · 4 min read',
+    excerpt: 'The most useful lesson I’ve learned from building a design system with AI has nothing to do with code.',
+    spanish: 'https://medium.com/@csagenjo/c%C3%B3mo-trabajo-con-ia-sin-que-invente-2693cae78da0',
+  },
+  {
+    // Escrito en español: título y entradilla traducidos, y aviso del idioma.
+    title: 'Employee generations and workplaces',
+    href: 'https://medium.com/@csagenjo/generaciones-de-empleados-y-lugares-de-trabajo-d2dc2648392d',
+    meta: '1 Apr 2019 · 3 min read · Written in Spanish',
+    excerpt: 'Are Millennial employees different from other employees?',
+    hrefLang: 'es',
+  },
+];
+
+function Writing() {
+  return (
+    <section className="writing" aria-labelledby="writing-title">
+      <Headline level={3} id="writing-title">Writing</Headline>
+      <ul className="writing-list">
+        {ARTICLES.map((a) => (
+          <li key={a.href} className="writing-item">
+            <Link href={a.href} hrefLang={a.hrefLang} external variant="accent" size="lg" emphasis="medium" rightIcon={false}>{a.title}</Link>
+            <Paragraph size="14" color="subtle">{a.meta}</Paragraph>
+            <Paragraph>{a.excerpt}</Paragraph>
+            {a.spanish && (
+              <Link href={a.spanish} external size="sm" rightIcon={false} lang="es">Leer en español</Link>
+            )}
+          </li>
+        ))}
+      </ul>
+      <Link href="https://medium.com/@csagenjo" external variant="accent" size="md" emphasis="medium">More on Medium</Link>
+    </section>
+  );
+}
+
 function Home() {
   return (
     <>
@@ -89,6 +130,8 @@ function Home() {
           <Headline level={3}>Case studies</Headline>
           {CASE_STUDIES.map((c) => <MediaCard key={c.title} {...c} />)}
         </div>
+
+        <Writing />
 
         <ContentBlock id="about" title="About me" shape="pill" popOut backdrop="tertiary" image={{ src: carolSurfskate }}>
           <Paragraph size="24">Senior Product Designer with a strong interest in complex systems and UX for data-heavy environments.</Paragraph>

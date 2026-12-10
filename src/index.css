@@ -23,3 +23,30 @@ main { display: block; }
 /* Subtítulo dentro de un bloque (About me → Outside of work): separado del
    párrafo de arriba el doble del hueco normal entre textos. */
 .subsection-title { margin-top: var(--ds-spacing-xl); }
+
+/* Writing (home): lista ligera de artículos de Medium, mismo ancho que Case studies. */
+.writing {
+  display: grid;
+  justify-items: start;
+  gap: var(--ds-layout-gutter);
+  padding: 0
+    max(var(--ds-layout-margin), calc((100% - var(--ds-layout-max-width)) / 2 + var(--ds-layout-margin)))
+    var(--ds-layout-section);
+}
+.writing-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ds-spacing-xl); width: 100%; }
+.writing-item {
+  display: grid;
+  justify-items: start;
+  gap: var(--ds-spacing-xs);
+  padding-top: var(--ds-spacing-lg);
+  border-top: 1px solid var(--ds-borderColor-subtle);
+  max-width: 48rem;
+}
+
+/* Back to top: al final de cada página, encima del footer. */
+.back-to-top {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--ds-spacing-lg)
+    max(var(--ds-layout-margin), calc((100% - var(--ds-layout-max-width)) / 2 + var(--ds-layout-margin)));
+}

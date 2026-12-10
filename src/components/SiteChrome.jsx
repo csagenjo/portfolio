@@ -27,9 +27,21 @@ export function SiteNavigation() {
   );
 }
 
+// Back to top: sube al principio (donde está el menú) y deja el foco en el
+// primer enlace de la cabecera, para que el teclado siga desde ahí.
+function backToTop() {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  document.querySelector('header a, nav a')?.focus({ preventScroll: true });
+}
+
 export function SiteFooter() {
   return (
-    // Footer no acepta id: el ancla de Contact va en un contenedor
+    <>
+    <div className="back-to-top">
+      <Link onClick={backToTop} leftIcon="arrow-up" rightIcon={false} size="md" variant="accent" emphasis="medium">Back to top</Link>
+    </div>
+    {/* Footer no acepta id: el ancla de Contact va en un contenedor */}
     <div id="contact">
       <Footer
         links={SOCIAL.map((s) => (
@@ -39,5 +51,6 @@ export function SiteFooter() {
         note="Carol Sánchez 2026"
       />
     </div>
+    </>
   );
 }
