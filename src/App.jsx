@@ -68,6 +68,12 @@ const CASE_STUDIES = [
 // cada artículo es su primera frase en Medium; no se inventa resumen.
 const ARTICLES = [
   {
+    title: 'Before an AI can build a screen, it needs a company to work in',
+    href: 'https://medium.com/@csagenjo/before-an-ai-can-build-a-screen-it-needs-a-company-to-work-in-652422278634',
+    meta: '10 Dec 2026 · 8 min read',
+    excerpt: 'One designer, a few AI agents and two scripts that check their work.',
+  },
+  {
     title: 'How I work with AI without it making things up',
     href: 'https://medium.com/@csagenjo/how-i-work-with-ai-without-it-making-things-up-feb109303f22',
     meta: '28 Oct 2026 · 4 min read',
