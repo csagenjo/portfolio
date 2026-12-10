@@ -84,7 +84,7 @@ export const PROJECTS = [
     slides: slides('openbank', [
       ['Mortgage UX research · Methodology', 'User testing of home insurance combined with mortgages: contextual observation, task analysis and user perception, with interviews at the end of each session. Two scenarios: buying a home or buying a second home.'],
       ['Mortgage UX research · A/B/C testing', 'Three prototypes tested: A) disclaimer under the mortgage results, B) disclaimer and link, C) home insurance component. B caused the least friction and was recommended.'],
-      ['Insurances (Video)', 'Product page for identified customer', 'openbank-insurances'],
+      ['Mortgage UX research · Outcome (Video)', 'Home insurance product page for an identified customer, defined after the A/B/C testing: product benefits, insurance options compared in a table, FAQs and related products.', 'openbank-insurances'],
       ['Onboarding', 'New customer’s identification through Video call with Contact center, allowed a 100% digital onboarding', null, [
         { title: 'Onboarding · Entry points', text: '“Become a customer” calls to action in the product teasers and highlights, so new customers can start the onboarding from any financial product.' },
         { title: 'Onboarding · Process steps', text: 'A 100% digital journey: ID document (NIF or NIE), IBAN created from the details provided, identity form, optional co-holders, questions about professional activity and account use, and identity validation.' },
