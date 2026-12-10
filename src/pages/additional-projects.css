@@ -55,6 +55,6 @@
 .ap-gallery { display: grid; gap: var(--ds-spacing-xl); padding: var(--ds-spacing-xl); }
 .ap-gallery-intro { display: grid; gap: var(--ds-spacing-xs); max-width: var(--ds-layout-text-max-width); }
 /* La imagen cabe entera en la pantalla: 16:9 limitado por el alto disponible */
-.ap-gallery-image { width: 100%; max-width: min(100%, calc((100vh - 20rem) * 16 / 9)); justify-self: center; }
+.ap-gallery-image { width: 100%; max-width: min(100%, calc((100vh - 24rem) * 16 / 9)); justify-self: center; }
 .ap-gallery-nav { display: flex; justify-content: center; }
 .ap-group-count { color: var(--ds-fg-body-subtle); font-size: var(--ds-fontSize-body-xs); font-weight: var(--ds-font-weight-regular); }

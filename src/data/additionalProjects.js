@@ -42,8 +42,10 @@ export const ROLE_GROUPS = [
 ];
 
 // Tercer valor: el nombre del vídeo (video-<nombre>.mp4) o true si aún no está.
-const slides = (slug, list) => list.map(([title, text, video], i) => {
-  if (!video) return { title, text, images: pics(slug, i + 1) };
+// Cuarto valor opcional: un texto propio por imagen ({ title, text }), cuando
+// una diapositiva se parte en varias pantallas con explicación distinta.
+const slides = (slug, list) => list.map(([title, text, video, parts], i) => {
+  if (!video) return { title, text, images: pics(slug, i + 1), parts };
   if (video === true) return { title, text, pending: true };
   return { title, text, video: vid(video), poster: poster(video) };
 });
@@ -54,8 +56,24 @@ export const PROJECTS = [
     role: 'Sr UX Designer', org: 'Globant', year: '2018', yearSort: 2018,
     summary: 'Redesigned key mobile banking journeys to support a scalable product architecture.',
     slides: slides('bbva', [
-      ['Debit cards (Uruguay)', 'Multi-currency card management Card details and limit management on 320px screens, supporting multiple payment currencies beyond the Spanish app requirements'],
-      ['Operations sign-in (Peru)', 'Country-specific authentication. User authentication flow adapted to Peruvian banking regulations and security requirements'],
+      // Imágenes del PDF original Product-Detail_UY (10/12). Textos de la 2.ª: anotaciones del PDF.
+      ['Debit cards (Uruguay)', 'Multi-currency card management Card details and limit management on 320px screens, supporting multiple payment currencies beyond the Spanish app requirements', false, [
+        null,
+        { title: 'Debit cards (Uruguay) · States and errors', text: '1.2 Overview for debit cards when Internet purchases are off. 2.1 Blocked: this scenario exists when the bank blocks the card (for example, fraud prevention). Error 1.1: the user lost the connection while consulting the debit card detail.' },
+      ]],
+      // Imágenes del PDF original 320_Softoken_Downloading-PE (10/12), una por escenario
+      // (los REMOVED fuera). Textos: anotaciones del PDF con erratas corregidas.
+      ['Operations sign-in (Peru)', 'Country-specific authentication. User authentication flow adapted to Peruvian banking regulations and security requirements', false, [
+        { title: "Operations sign-in (Peru) · 1 Token digital info", text: "The user clicks on “Token digital” in the public side bar menu and sees the Token digital information." },
+        { title: "Operations sign-in (Peru) · 2 Activate from the dashboard card", text: "The user activates Token digital from the notification card on the dashboard. When the user presses the “Activar” link, the activation process begins; the user needs the SMS security code to sign the affiliation. 2.1 The user presses “Terms and conditions” and is taken to a screen with the legal terms of the app." },
+        { title: "Operations sign-in (Peru) · 2.2 Activate", text: "The user presses “Activate” and is taken to a Signature screen to validate the activation." },
+        { title: "Operations sign-in (Peru) · 2.2.1 Activation successful", text: "A confirmation screen is shown. The Token digital notification card is no longer shown on the client dashboard, as it has been successfully activated." },
+        { title: "Operations sign-in (Peru) · 2.2.2 Fraud prevention · 2.3 Conocer más", text: "2.2.2 If fraud prevention does not allow the affiliation, an error screen is shown and the notification card is no longer shown on the dashboard, as Token digital cannot be activated through the app. 2.3 The user presses “Conocer más”." },
+        { title: "Operations sign-in (Peru) · 3 Activate from the side bar", text: "If the user has not activated Token digital on the current device, or has it on a different device and wants to install the seed on this one, the side bar says “Activar Token digital”. Pressing it starts the activation process, which ends on a Signature screen." },
+        { title: "Operations sign-in (Peru) · 3.1 Successful · 3.2 Fraud prevention", text: "3.1 If the activation is successful, a confirmation screen is shown and the side bar menu now says “Token digital”. 3.2 If fraud prevention does not allow the affiliation, an error screen is shown and the “Activar Token digital” option on the side bar menu becomes disabled, as the user cannot activate Token digital through the app." },
+        { title: "Operations sign-in (Peru) · 8 No phone number (side bar)", text: "The user wants to activate Token digital without a phone number linked to their account. From the side bar menu, the user sees how to link a mobile phone to the account. 8.1 The user presses “Oficinas y cajeros” (ATM, branch and kiosk locator). 8.2 The user presses “Entendido”." },
+        { title: "Operations sign-in (Peru) · 9 No phone number (dashboard)", text: "The user wants to install Token digital but has no mobile phone number linked to their account. From the dashboard, the user sees how to link a mobile phone to the account. 9.1 The user presses “Oficinas y cajeros”. 9.2 The user presses the “X” icon." },
+      ]],
       ['Products search and discovery (Spain)', 'Redesign of internal app for branches, contact center agents, and operation users,'],
     ]),
   },

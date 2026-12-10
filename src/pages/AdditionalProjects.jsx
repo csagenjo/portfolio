@@ -237,7 +237,7 @@ function Gallery({ project, onClose }) {
   // (10/12, Carol: ninguna imagen sin su texto explicativo).
   const slides = project.slides.flatMap((sl) => (
     sl.video ? [sl]
-      : (sl.images || []).map((image) => ({ title: sl.title, text: sl.text, image }))
+      : (sl.images || []).map((image, k) => ({ title: sl.title, text: sl.text, ...(sl.parts?.[k] || {}), image }))
   ));
   const [page, setPage] = useState(1);
   const s = slides[page - 1];
