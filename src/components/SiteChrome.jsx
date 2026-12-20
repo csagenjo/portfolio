@@ -7,6 +7,8 @@ const CV_URL = 'https://drive.google.com/file/d/1FkaY_ujU9fgliaxndjLAA89L8em06cV
 // Footer tal como está en el sistema: enlaces de texto (Link), sin iconos.
 const SOCIAL = [
   { href: 'https://www.linkedin.com/in/csagenjo/', label: 'LinkedIn' },
+  { href: 'https://medium.com/@csagenjo', label: 'Medium' },
+  { href: 'https://github.com/csagenjo', label: 'GitHub' },
   { href: 'https://www.instagram.com/csagenjo/', label: 'Instagram' },
   { href: 'mailto:csagenjo@gmail.com', label: 'Email' },
 ];
